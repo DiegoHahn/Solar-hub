@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.3](https://github.com/DiegoHahn/Solar-hub/compare/v1.6.2...v1.6.3) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** refresh dashboard lockfile to patch minimatch and zod advisories ([#79](https://github.com/DiegoHahn/Solar-hub/issues/79)) ([15c04e2](https://github.com/DiegoHahn/Solar-hub/commit/15c04e21ae8b7b9684711ddc1ba37cb05394ff38))
+
 ## [1.6.2](https://github.com/DiegoHahn/Solar-hub/compare/v1.6.1...v1.6.2) (2026-11-05)
 
 
