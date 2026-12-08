@@ -1,6 +1,6 @@
 {
   "daily": {
-    "summary": "The photovoltaic plant in Içara/SC exhibited a clean power curve throughout the day, achieving high conversion yield during peak solar hours. Seamless synchronization between Solis and GoodWe inverters ensured continuous power delivery to the residence and steady surplus export to the Cooperaliança grid, accumulating energy credits.",
+    "summary": "The photovoltaic plant exhibited a clean power curve throughout the day, achieving high conversion yield during peak solar hours. Seamless synchronization between Solis and GoodWe inverters ensured continuous power delivery to the residence and steady surplus export to the Cooperaliança grid, accumulating energy credits.",
     "recommendations": [
       {
         "title": "Optimal Consumption Window",
@@ -20,7 +20,7 @@
     ]
   },
   "monthly": {
-    "summary": "Cumulative monthly generation has reached over 95% of the seasonal target for the 16 kWp array in Southern Santa Catarina. The accumulated net metering credit balance at Cooperaliança provides full consumption coverage for the main generator unit as well as linked remote beneficiaries.",
+    "summary": "Cumulative monthly generation has reached over 95% of the seasonal target for the 16 kWp array. The accumulated net metering credit balance at Cooperaliança provides full consumption coverage for the main generator unit as well as linked remote beneficiaries.",
     "recommendations": [
       {
         "title": "Net Metering Credit Strategy",

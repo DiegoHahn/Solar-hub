@@ -112,7 +112,7 @@ export async function getDemoLatestUtilityData(): Promise<UtilityDataRow> {
     id: 1,
     titular: "Demo Account",
     cpf: "000.000.000-00",
-    distribuidora: "Cooperaliança (Içara/SC)",
+    distribuidora: "Cooperaliança",
     updated_at: now.toISOString(),
     unidades_consumidoras: ucs,
     generator_uc: generatorUcCode,

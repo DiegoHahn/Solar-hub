@@ -25,7 +25,7 @@ describe("WeatherEfficiencySection", () => {
     render(<WeatherEfficiencySection weatherData={dailyWeatherList} compact={false} />);
 
     expect(screen.getByRole("heading", { name: "Índice Climático vs. Eficiência Solar" })).toBeInTheDocument();
-    expect(screen.getByText(/Open-Meteo · Içara\/SC/i)).toBeInTheDocument();
+    expect(screen.getByText("Open-Meteo")).toBeInTheDocument();
 
     expect(screen.getByRole("button", { name: "7 Dias" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "30 Dias" })).toBeInTheDocument();

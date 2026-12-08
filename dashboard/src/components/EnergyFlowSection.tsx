@@ -162,7 +162,7 @@ export function EnergyFlowSection({
                   {t.combined.distribution}
                 </span>
                 <h3 className="text-sm font-bold text-gray-900 dark:text-gray-100">
-                  Cooperaliança (Içara/SC)
+                  Cooperaliança
                 </h3>
               </div>
             </div>

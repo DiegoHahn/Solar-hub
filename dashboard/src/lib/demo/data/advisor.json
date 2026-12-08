@@ -1,6 +1,6 @@
 {
   "daily": {
-    "summary": "A geração da usina em Içara/SC apresentou curva de potência limpa ao longo do dia, com aproveitamento elevado nas horas de pico solar. A sincronização entre os inversores Solis e GoodWe garantiu o fornecimento contínuo à residência e a injeção do excedente na rede da Cooperaliança, consolidando crédito energético.",
+    "summary": "A geração da usina apresentou curva de potência limpa ao longo do dia, com aproveitamento elevado nas horas de pico solar. A sincronização entre os inversores Solis e GoodWe garantiu o fornecimento contínuo à residência e a injeção do excedente na rede da Cooperaliança, consolidando crédito energético.",
     "recommendations": [
       {
         "title": "Janela Ótima de Consumo",
@@ -20,7 +20,7 @@
     ]
   },
   "monthly": {
-    "summary": "O desempenho acumulado do mês atinge mais de 95% da meta sazonal estimada para a usina de 16 kWp no Sul de Santa Catarina. O saldo acumulado de créditos na Cooperaliança mantém cobertura integral do consumo da unidade geradora e compensação das unidades dependentes.",
+    "summary": "O desempenho acumulado do mês atinge mais de 95% da meta sazonal estimada para a usina de 16 kWp. O saldo acumulado de créditos na Cooperaliança mantém cobertura integral do consumo da unidade geradora e compensação das unidades dependentes.",
     "recommendations": [
       {
         "title": "Gestão de Créditos GD",
