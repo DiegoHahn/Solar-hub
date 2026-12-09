@@ -55,6 +55,8 @@ export const ptBR: Translations = {
     lastBill: "Última conta de luz",
     nextReading: "Próxima leitura em {date}",
     productionToday: "Produção ao longo de hoje",
+    systemHealth: "Saúde do sistema",
+    invertersActive: "{active} de {total} inversores ativos",
   },
   inverters: {
     title: "Parque de Inversores",
