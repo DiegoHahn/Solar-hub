@@ -16,7 +16,7 @@ My family has a small solar plant with three inverters from two different brands
 
 Solar Hub puts all of that in one dashboard. A small Python collector on an Orange Pi reads the inverters directly on the home network, pushes the readings to Supabase, and also pulls the billing and credit data from the utility portal a few times a day. A Next.js dashboard shows generation, inverter details, credits and bills, and a daily analysis written by Google Gemini from those numbers.
 
-**Live demo:** [solar-hub-diego-2112.vercel.app/demo](https://solar-hub-diego-2112.vercel.app/demo). It runs on bundled sample data, needs no login, and has an EN / PT language toggle.
+**Live demo:** [solar-hub-diego-2112.vercel.app/demo](https://solar-hub-diego-2112.vercel.app/demo). It runs on bundled sample data, needs no login, and includes both an EN / PT language toggle and a Light / Dark theme toggle.
 
 ## Demo
 
@@ -28,11 +28,11 @@ Screenshots from the [demo](https://solar-hub-diego-2112.vercel.app/demo):
 
 <br />
 
-| Inverters | Utility cooperative |
+| System & inverters | Utility bill & credits |
 | :---: | :---: |
-| <img src="docs/images/placas.png" alt="Inverters page" width="420" /> | <img src="docs/images/cooperativa.png" alt="Utility billing and energy credits" width="420" /> |
-| **Combined analysis and AI advisor** | **Mobile** |
-| <img src="docs/images/analise.png" alt="Combined analysis with the AI advisor" width="420" /> | <img src="docs/images/mobile-inicio.png" alt="Mobile overview" width="210" /> |
+| <img src="docs/images/placas.png" alt="System and inverters page" width="420" /> | <img src="docs/images/cooperativa.png" alt="Utility billing and energy credits" width="420" /> |
+| **Insights & AI advisor** | **Mobile** |
+| <img src="docs/images/analise.png" alt="Combined insights with the AI advisor" width="420" /> | <img src="docs/images/mobile-inicio.png" alt="Mobile home screen" width="210" /> |
 
 ## What it does
 

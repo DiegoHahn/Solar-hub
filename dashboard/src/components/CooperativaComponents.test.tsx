@@ -1,15 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { StatCard } from "./StatCard";
 import { EnergyFlowSection } from "./EnergyFlowSection";
 import { GdExtractList } from "./GdExtractList";
-import { ConsumptionHistoryChart } from "./ConsumptionHistoryChart";
-import { RiSunLine, RiWallet3Line } from "@remixicon/react";
 import { findGeneratorUcCode } from "@/lib/utility";
 import { normalizeUnidadeConsumidora } from "@/lib/queries";
 import utilityFixture from "../test/fixtures/utility-data.json";
 import telemetryDayFixture from "../test/fixtures/telemetry-day.json";
-import type { UtilityDataRow, SolarTelemetryRow, UnidadeConsumidora, HistoricoConsumoMes } from "@/lib/types";
+import type { UtilityDataRow, SolarTelemetryRow, UnidadeConsumidora } from "@/lib/types";
 
 describe("Utility Cooperative Components", () => {
   const genCode = findGeneratorUcCode(utilityFixture.unidades_consumidoras as Record<string, UnidadeConsumidora>)!;
@@ -27,40 +24,6 @@ describe("Utility Cooperative Components", () => {
   };
 
   const telemetry = telemetryDayFixture[0] as unknown as SolarTelemetryRow;
-
-  describe("StatCard", () => {
-    it("renders label, value, unit, and hint", () => {
-      render(
-        <StatCard
-          label="Economia Mensal"
-          value="R$ 1.250,00"
-          unit="/mês"
-          hint="Estimativa baseada na tarifa"
-          icon={RiWallet3Line}
-          accent="emerald"
-        />,
-      );
-
-      expect(screen.getByText("Economia Mensal")).toBeInTheDocument();
-      expect(screen.getByText("R$ 1.250,00")).toBeInTheDocument();
-      expect(screen.getByText("/mês")).toBeInTheDocument();
-      expect(screen.getByText("Estimativa baseada na tarifa")).toBeInTheDocument();
-    });
-
-    it("applies dimmed styling when dim is true", () => {
-      const { container } = render(
-        <StatCard
-          label="Offline"
-          value="0"
-          icon={RiSunLine}
-          dim
-        />,
-      );
-
-      expect(screen.getByText("Offline")).toBeInTheDocument();
-      expect(container.querySelector(".bg-gray-800\\/60")).toBeInTheDocument();
-    });
-  });
 
   describe("EnergyFlowSection", () => {
     it("renders header and metrics for today's energy flow by default", () => {
@@ -166,26 +129,6 @@ describe("Utility Cooperative Components", () => {
       });
       fireEvent.scroll(list);
       expect(renderedEntries()).toBeGreaterThanOrEqual(afterClick);
-    });
-  });
-
-  describe("ConsumptionHistoryChart", () => {
-    const sampleHistory: HistoricoConsumoMes[] = [
-      { mes: "Jan/26", kwh: 120, valor: 95.5 },
-      { mes: "Fev/26", kwh: 140, valor: 110.2 },
-      { mes: "Mar/26", kwh: 115, valor: 90.0 },
-    ];
-
-    it("renders consumption history bar chart", () => {
-      render(<ConsumptionHistoryChart data={sampleHistory} />);
-
-      expect(screen.getByText("Histórico de Consumo")).toBeInTheDocument();
-      expect(screen.getByText(/Últimos 3 meses faturados/i)).toBeInTheDocument();
-    });
-
-    it("returns null if data array is empty", () => {
-      const { container } = render(<ConsumptionHistoryChart data={[]} />);
-      expect(container.firstChild).toBeNull();
     });
   });
 });

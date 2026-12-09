@@ -20,7 +20,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#030712",
+  // One tag with no media query: the theme is picked in the app, not by the OS, so
+  // ThemeToggle rewrites this tag. Media-scoped tags would win over it and follow the OS.
+  themeColor: "#f7f3ec",
   // Lets the layout extend under the notch and the home indicator when installed.
   viewportFit: "cover",
 };
@@ -34,8 +36,8 @@ export default async function RootLayout({
 
   return (
     <html lang={locale} className={GeistSans.variable} suppressHydrationWarning>
-      <body className="antialiased bg-[#030712]">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+      <body className="antialiased bg-[var(--background)] text-[var(--foreground)] transition-colors duration-200">
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <I18nProvider initialLocale={locale}>
             <AppShell isDemo={isDemo}>{children}</AppShell>
           </I18nProvider>

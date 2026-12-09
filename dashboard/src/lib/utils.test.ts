@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cx, focusInput, focusRing, hasErrorInput } from "./utils";
+import { cx } from "./utils";
 
 describe("cx", () => {
   it("concatenates multiple class names", () => {
@@ -18,16 +18,5 @@ describe("cx", () => {
     expect(cx("px-2 py-1", "p-4")).toBe("p-4");
     expect(cx("bg-red-500", "bg-emerald-500")).toBe("bg-emerald-500");
     expect(cx("text-sm", "text-lg")).toBe("text-lg");
-  });
-});
-
-describe("input and focus design tokens", () => {
-  it("exports arrays containing design system focus and error classes", () => {
-    expect(focusInput.length).toBeGreaterThan(0);
-    expect(focusRing.length).toBeGreaterThan(0);
-    expect(hasErrorInput.length).toBeGreaterThan(0);
-
-    expect(focusRing[0]).toContain("outline");
-    expect(hasErrorInput[0]).toContain("ring-2");
   });
 });

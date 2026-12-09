@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { ptBR } from "./locales/pt-BR";
 import { en } from "./locales/en";
-import { formatNumber, formatKwh, formatKw, formatCurrency, formatRelativeTime, formatPortalDate, formatTariff, formatCurrencyEstimate } from "./formatters";
+import { formatNumber, formatCurrency, formatRelativeTime, formatPortalDate, formatTariff, formatCurrencyEstimate } from "./formatters";
 
 describe("i18n dictionaries", () => {
   it("has matching translation keys between pt-BR and en", () => {
@@ -44,13 +44,6 @@ describe("i18n formatters", () => {
     const val = 1234.56;
     expect(formatNumber(val, "pt-BR")).toBe("1.234,56");
     expect(formatNumber(val, "en")).toBe("1,234.56");
-  });
-
-  it("formats kWh and kW correctly", () => {
-    expect(formatKwh(50.4, "pt-BR")).toBe("50,4 kWh");
-    expect(formatKwh(50.4, "en")).toBe("50.4 kWh");
-    expect(formatKw(12.34, "pt-BR")).toBe("12,34 kW");
-    expect(formatKw(12.34, "en")).toBe("12.34 kW");
   });
 
   it("formats currency in BRL for both locales", () => {

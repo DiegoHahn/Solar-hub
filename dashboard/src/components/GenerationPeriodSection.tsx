@@ -57,17 +57,17 @@ export function GenerationPeriodSection({
     <div className="space-y-4">
       {/* Main tab bar: Day | Month | Year */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-gray-50 p-1 dark:border-gray-800 dark:bg-gray-900/60">
+        <div className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-1">
           {periods.map((p) => (
             <button
               key={p.key}
               type="button"
               onClick={() => setPeriod(p.key)}
               className={cx(
-                "rounded-md px-4 py-1.5 text-xs font-medium transition-colors",
+                "rounded-lg px-4 py-1.5 text-xs font-medium transition-colors",
                 period === p.key
-                  ? "bg-white text-gray-900 shadow-xs dark:bg-gray-800 dark:text-gray-50"
-                  : "text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200",
+                  ? "bg-[var(--surface)] text-[var(--foreground)] shadow-2xs font-semibold"
+                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]",
               )}
             >
               {p.label}
@@ -77,15 +77,15 @@ export function GenerationPeriodSection({
 
         {/* Annual sub-filter when "Year" is active */}
         {period === "year" && multiYearHistory && (
-          <div className="flex flex-wrap items-center gap-1">
+          <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
               onClick={() => setAnnualFilter("last12")}
               className={cx(
-                "rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
+                "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
                 annualFilter === "last12"
-                  ? "bg-amber-500 text-white shadow-xs font-semibold"
-                  : "bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700",
+                  ? "border-[var(--accent)]/30 bg-[var(--accent-soft)] text-[var(--accent)] font-semibold"
+                  : "border-[var(--border-subtle)] bg-[var(--surface-subtle)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]",
               )}
             >
               {t.combined.months12}
@@ -95,10 +95,10 @@ export function GenerationPeriodSection({
               type="button"
               onClick={() => setAnnualFilter("comparative")}
               className={cx(
-                "rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
+                "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
                 annualFilter === "comparative"
-                  ? "bg-amber-500 text-white shadow-xs font-semibold"
-                  : "bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700",
+                  ? "border-[var(--accent)]/30 bg-[var(--accent-soft)] text-[var(--accent)] font-semibold"
+                  : "border-[var(--border-subtle)] bg-[var(--surface-subtle)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]",
               )}
             >
               {t.combined.allYears}
@@ -110,10 +110,10 @@ export function GenerationPeriodSection({
                 type="button"
                 onClick={() => setAnnualFilter(yr)}
                 className={cx(
-                  "rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
+                  "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
                   annualFilter === yr
-                    ? "bg-amber-500 text-white shadow-xs font-semibold"
-                    : "bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700",
+                    ? "border-[var(--accent)]/30 bg-[var(--accent-soft)] text-[var(--accent)] font-semibold"
+                    : "border-[var(--border-subtle)] bg-[var(--surface-subtle)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]",
                 )}
               >
                 {yr}
@@ -128,7 +128,7 @@ export function GenerationPeriodSection({
         (dayCurve.length > 0 ? (
           <InverterCurveChart data={dayCurve} />
         ) : (
-          <div className="rounded-xl border border-gray-200 bg-gray-50/50 p-8 text-center text-sm text-gray-500 dark:border-gray-800 dark:bg-gray-900/40 dark:text-gray-400">
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] p-8 text-center text-sm text-[var(--muted-foreground)]">
             {t.combined.noCurveToday}
           </div>
         ))}
@@ -142,7 +142,7 @@ export function GenerationPeriodSection({
             unitLabel="kWh"
           />
         ) : (
-          <div className="rounded-xl border border-gray-200 bg-gray-50/50 p-8 text-center text-sm text-gray-500 dark:border-gray-800 dark:bg-gray-900/40 dark:text-gray-400">
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] p-8 text-center text-sm text-[var(--muted-foreground)]">
             {t.combined.noMonthlyHistory}
           </div>
         ))}
@@ -156,7 +156,7 @@ export function GenerationPeriodSection({
             unitLabel="kWh"
           />
         ) : (
-          <div className="rounded-xl border border-gray-200 bg-gray-50/50 p-8 text-center text-sm text-gray-500 dark:border-gray-800 dark:bg-gray-900/40 dark:text-gray-400">
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] p-8 text-center text-sm text-[var(--muted-foreground)]">
             {t.combined.noAnnualHistory}
           </div>
         ))}

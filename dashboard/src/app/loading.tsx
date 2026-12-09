@@ -1,8 +1,6 @@
 import {
   SkeletonBlock,
   SkeletonCard,
-  SkeletonChartCard,
-  SkeletonKpiGrid,
   SkeletonPage,
   SkeletonPageHeader,
 } from "@/components/Skeleton";
@@ -10,30 +8,37 @@ import {
 export default function HomeLoading() {
   return (
     <SkeletonPage>
-      <SkeletonPageHeader />
+      <div className="flex items-center justify-between gap-3">
+        <SkeletonPageHeader />
+        <SkeletonBlock className="h-8 w-36 rounded-full" />
+      </div>
 
-      <SkeletonCard>
-        <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-around">
-          <SkeletonBlock className="size-40 rounded-full" />
-          <div className="grid w-full gap-3 sm:max-w-xs">
-            <SkeletonBlock className="h-14" />
-            <SkeletonBlock className="h-14" />
-            <SkeletonBlock className="h-14" />
+      {/* Hero kWh card + minimal curve */}
+      <SkeletonCard className="space-y-5">
+        <div className="flex items-start justify-between gap-4">
+          <div className="space-y-2.5">
+            <SkeletonBlock className="h-4 w-36" />
+            <SkeletonBlock className="h-11 w-44" />
+            <SkeletonBlock className="h-4 w-40" />
           </div>
+          <SkeletonBlock className="h-8 w-28 rounded-full" />
         </div>
+        <SkeletonBlock className="h-44 w-full" />
       </SkeletonCard>
 
-      <SkeletonKpiGrid />
-      <SkeletonChartCard chartClassName="h-64" />
-      <SkeletonCard>
-        <SkeletonBlock className="h-4 w-40" />
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <SkeletonBlock className="h-28" />
-          <SkeletonBlock className="h-28" />
-          <SkeletonBlock className="h-28" />
-        </div>
-      </SkeletonCard>
-      <SkeletonChartCard />
+      {/* 2 Secondary Cards */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <SkeletonCard className="space-y-2.5 p-5">
+          <SkeletonBlock className="h-4 w-32" />
+          <SkeletonBlock className="h-9 w-36" />
+          <SkeletonBlock className="h-4 w-48" />
+        </SkeletonCard>
+        <SkeletonCard className="space-y-2.5 p-5">
+          <SkeletonBlock className="h-4 w-32" />
+          <SkeletonBlock className="h-9 w-36" />
+          <SkeletonBlock className="h-4 w-44" />
+        </SkeletonCard>
+      </div>
     </SkeletonPage>
   );
 }

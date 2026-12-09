@@ -46,7 +46,7 @@ export function WeatherEfficiencyChart({ data, chartStyle, onInspect, onTooltipP
             onMouseMove={inspectActive}
             onClick={inspectActive}
           >
-            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#374151" opacity={0.2} />
+            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-subtle)" opacity={0.7} />
             <XAxis
               dataKey="date"
               tickFormatter={(date: string) =>
@@ -57,16 +57,16 @@ export function WeatherEfficiencyChart({ data, chartStyle, onInspect, onTooltipP
               tickLine={false}
               axisLine={false}
               interval={chartStyle.xAxisInterval}
-              tick={{ fill: "#9ca3af", fontSize: 11 }}
+              tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
             />
             <YAxis
               yAxisId="kwh"
               domain={[0, (max: number) => Math.max(80, Math.ceil(max / 20) * 20)]}
               tickLine={false}
               axisLine={false}
-              tick={{ fill: "#9ca3af", fontSize: 11 }}
+              tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
               tickFormatter={(v) => `${v}`}
-              width={24}
+              width={28}
             />
             <YAxis
               yAxisId="hsp"
@@ -75,9 +75,9 @@ export function WeatherEfficiencyChart({ data, chartStyle, onInspect, onTooltipP
               ticks={[0, 2, 4, 6, 8]}
               tickLine={false}
               axisLine={false}
-              tick={{ fill: "#06b6d4", fontSize: 11 }}
+              tick={{ fill: "var(--chart-sky)", fontSize: 12 }}
               tickFormatter={(v) => `${v}h`}
-              width={24}
+              width={28}
             />
             <Tooltip
               content={
@@ -91,8 +91,8 @@ export function WeatherEfficiencyChart({ data, chartStyle, onInspect, onTooltipP
 
             <defs>
               <linearGradient id="solarAmberGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#f59e0b" stopOpacity={0.35} />
-                <stop offset="95%" stopColor="#f59e0b" stopOpacity={0.0} />
+                <stop offset="5%" stopColor="var(--chart-solar)" stopOpacity={0.32} />
+                <stop offset="95%" stopColor="var(--chart-solar)" stopOpacity={0.0} />
               </linearGradient>
             </defs>
 
@@ -102,7 +102,7 @@ export function WeatherEfficiencyChart({ data, chartStyle, onInspect, onTooltipP
                 type="monotone"
                 dataKey="estimatedKwh"
                 name={t.combined.generationKwhPerDay}
-                stroke="#f59e0b"
+                stroke="var(--chart-solar)"
                 strokeWidth={2}
                 fill="url(#solarAmberGrad)"
                 dot={false}
@@ -112,7 +112,7 @@ export function WeatherEfficiencyChart({ data, chartStyle, onInspect, onTooltipP
                 yAxisId="kwh"
                 dataKey="estimatedKwh"
                 name={t.combined.generationKwhPerDay}
-                fill="#f59e0b"
+                fill="var(--chart-solar)"
                 radius={[4, 4, 0, 0]}
                 maxBarSize={chartStyle.maxBarSize}
               />
@@ -123,27 +123,27 @@ export function WeatherEfficiencyChart({ data, chartStyle, onInspect, onTooltipP
               type="monotone"
               dataKey="solarRadiationHsp"
               name={t.combined.solarIrradiationHsp}
-              stroke="#06b6d4"
+              stroke="var(--chart-sky)"
               strokeWidth={chartStyle.irradiationStrokeWidth}
-              dot={chartStyle.showIrradiationDots ? { r: 4, fill: "#06b6d4" } : false}
-              activeDot={{ r: 6, fill: "#22d3ee" }}
+              dot={chartStyle.showIrradiationDots ? { r: 4, fill: "var(--chart-sky)" } : false}
+              activeDot={{ r: 6, fill: "var(--chart-sky)" }}
             />
           </ComposedChart>
         </ResponsiveContainer>
       </div>
 
       {/* Legend */}
-      <div className="mt-2 flex items-center justify-center gap-6 border-t border-gray-100 pt-2.5 text-xs text-gray-500 dark:border-gray-800 dark:text-gray-400">
+      <div className="mt-2 flex items-center justify-center gap-6 border-t border-[var(--border-subtle)] pt-3 text-xs text-[var(--muted-foreground)]">
         <div className="flex items-center gap-1.5">
           {chartStyle.useArea ? (
-            <span className="h-0.5 w-3 bg-amber-500" />
+            <span className="h-0.5 w-3 bg-[var(--chart-solar)]" />
           ) : (
-            <span className="size-2.5 rounded-sm bg-amber-500" />
+            <span className="size-2.5 rounded-sm bg-[var(--chart-solar)]" />
           )}
           <span>{t.combined.generationKwhPerDay}</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="h-0.5 w-3 bg-cyan-500" />
+          <span className="h-0.5 w-3 bg-[var(--chart-sky)]" />
           <span>{t.combined.solarIrradiationHsp}</span>
         </div>
       </div>

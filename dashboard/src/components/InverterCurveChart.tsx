@@ -20,9 +20,9 @@ import { useI18n } from "@/i18n";
 import type { Locale } from "@/i18n";
 
 const SERIES = [
-  { key: "solis_kw", label: "Solis 6kW", color: "#3b82f6" },
-  { key: "goodwe1_kw", label: "GoodWe #1 (5kW)", color: "#10b981" },
-  { key: "goodwe2_kw", label: "GoodWe #2 (5kW)", color: "#8b5cf6" },
+  { key: "solis_kw", label: "Solis 6kW", color: "var(--chart-solar)" },
+  { key: "goodwe1_kw", label: "GoodWe #1 (5kW)", color: "var(--chart-sky)" },
+  { key: "goodwe2_kw", label: "GoodWe #2 (5kW)", color: "var(--chart-stone)" },
 ] as const;
 
 interface CustomTooltipProps {
@@ -50,8 +50,8 @@ export function InverterCurveTooltip({ active, payload, label, onActivePoint, lo
   const total = payload.reduce((sum, p) => sum + (p.value ?? 0), 0);
 
   return (
-    <div className="hidden md:block rounded-lg border border-gray-200 bg-white/95 p-3 shadow-xl backdrop-blur-md dark:border-gray-800 dark:bg-gray-950/95 text-xs">
-      <div className="flex items-center justify-between gap-4 border-b border-gray-100 pb-1.5 font-semibold text-gray-900 dark:border-gray-800 dark:text-gray-100">
+    <div className="hidden md:block rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-3 shadow-lg text-xs">
+      <div className="flex items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-1.5 font-semibold text-[var(--foreground)]">
         <span>{label}</span>
         <span className="tabular-nums">{total.toLocaleString(locale, { minimumFractionDigits: 1 })} kW</span>
       </div>
@@ -61,11 +61,11 @@ export function InverterCurveTooltip({ active, payload, label, onActivePoint, lo
           if (!series) return null;
           return (
             <div key={p.dataKey} className="flex items-center justify-between gap-4">
-              <span className="flex items-center gap-1.5 text-gray-500 dark:text-gray-400">
+              <span className="flex items-center gap-1.5 text-[var(--muted-foreground)]">
                 <span className="size-2 rounded-full" style={{ backgroundColor: series.color }} />
                 {series.label}
               </span>
-              <span className="tabular-nums text-gray-700 dark:text-gray-200">
+              <span className="tabular-nums font-medium text-[var(--foreground)]">
                 {p.value?.toLocaleString(locale, { minimumFractionDigits: 1 }) ?? "0,0"} kW
               </span>
             </div>
@@ -118,31 +118,31 @@ export function InverterCurveChart({ data }: { data: SunCurvePoint[] }) {
   const isInspecting = inspectedPoint !== null;
 
   return (
-    <Card className="p-4 md:p-6">
+    <Card className="p-5 sm:p-6">
       <div className="flex items-center gap-2">
-        <RiBarChartGroupedLine className="size-4 text-blue-500" />
-        <h2 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
+        <RiBarChartGroupedLine className="size-4 text-[var(--accent)]" />
+        <h2 className="text-base font-semibold text-[var(--foreground)]">
           {t.inverters.contributionByInverter}
         </h2>
       </div>
-      <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+      <p className="mt-0.5 text-xs text-[var(--muted-foreground)]">
         {t.inverters.solarWindowSubtitle}
       </p>
 
-      {/* MOBILE EXCLUSIVE INSPECTION PANEL (shows daily peak until user touches a point) */}
-      <div className="block sm:hidden mt-3 rounded-xl border border-blue-500/20 bg-blue-500/[0.06] p-3 text-xs transition-all">
+      {/* MOBILE EXCLUSIVE INSPECTION PANEL */}
+      <div className="block sm:hidden mt-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-3 text-xs">
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-baseline gap-2 flex-wrap">
-              <span className="text-sm font-semibold text-gray-700 dark:text-gray-200">
+              <span className="text-sm font-semibold text-[var(--foreground)]">
                 {t.common.time} {displayPoint.time}:
               </span>
-              <span className="text-xl font-extrabold text-blue-500 tabular-nums">
+              <span className="text-xl font-bold text-[var(--accent)] tabular-nums">
                 {displayKw.toLocaleString(locale, { minimumFractionDigits: 1 })}
-                <span className="ml-1 text-xs font-semibold text-blue-500/80">{t.inverters.totalKw}</span>
+                <span className="ml-1 text-xs font-medium text-[var(--muted-foreground)]">{t.inverters.totalKw}</span>
               </span>
               {!isInspecting && (
-                <span className="rounded-md bg-blue-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-blue-600 dark:text-blue-400">
+                <span className="rounded-md bg-[var(--accent-soft)] px-1.5 py-0.5 text-xs font-medium text-[var(--accent)]">
                   {t.inverters.peak}
                 </span>
               )}
@@ -152,45 +152,45 @@ export function InverterCurveChart({ data }: { data: SunCurvePoint[] }) {
                 type="button"
                 onClick={handleReset}
                 onTouchEnd={handleReset}
-                className="relative z-10 shrink-0 cursor-pointer rounded-md bg-blue-500/10 px-2.5 py-1 text-xs font-semibold text-blue-600 hover:bg-blue-500/20 active:bg-blue-500/30 dark:text-blue-400"
+                className="relative z-10 shrink-0 cursor-pointer rounded-md bg-[var(--surface)] px-2.5 py-1 text-xs font-semibold text-[var(--foreground)]"
               >
                 {t.common.back}
               </button>
             )}
           </div>
 
-          <div className="grid grid-cols-3 gap-2 pt-2 border-t border-blue-500/15 text-xs">
-            <div>
-              <span className="text-[#3b82f6] font-medium">Solis 6kW:</span>{" "}
-              <strong className="text-sm font-bold tabular-nums text-gray-900 dark:text-gray-100">
-                {displayPoint.solis_kw?.toFixed(1) ?? "0"} kW
-              </strong>
-            </div>
-            <div>
-              <span className="text-[#10b981] font-medium">GoodWe 1:</span>{" "}
-              <strong className="text-sm font-bold tabular-nums text-gray-900 dark:text-gray-100">
-                {displayPoint.goodwe1_kw?.toFixed(1) ?? "0"} kW
-              </strong>
-            </div>
-            <div>
-              <span className="text-[#8b5cf6] font-medium">GoodWe 2:</span>{" "}
-              <strong className="text-sm font-bold tabular-nums text-gray-900 dark:text-gray-100">
-                {displayPoint.goodwe2_kw?.toFixed(1) ?? "0"} kW
-              </strong>
-            </div>
+          <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[var(--border-subtle)] text-xs">
+            {/* The series color goes on a dot; the label stays in a text color that passes contrast */}
+            {(
+              [
+                ["Solis 6kW", "var(--chart-solar)", displayPoint.solis_kw],
+                ["GoodWe 1", "var(--chart-sky)", displayPoint.goodwe1_kw],
+                ["GoodWe 2", "var(--chart-stone)", displayPoint.goodwe2_kw],
+              ] as const
+            ).map(([label, color, kw]) => (
+              <div key={label}>
+                <span className="inline-flex items-center gap-1 font-medium text-[var(--muted-foreground)]">
+                  <span className="size-2 rounded-full" style={{ backgroundColor: color }} aria-hidden="true" />
+                  {label}:
+                </span>{" "}
+                <strong className="text-sm font-bold tabular-nums text-[var(--foreground)]">
+                  {kw?.toFixed(1) ?? "0"} kW
+                </strong>
+              </div>
+            ))}
           </div>
         </div>
       </div>
 
       <div className="mt-3 md:mt-4 h-64 w-full">
         {!isMounted ? (
-          <div className="size-full animate-pulse rounded-lg bg-gray-100 dark:bg-gray-800/40" />
+          <div className="size-full animate-pulse rounded-xl bg-[var(--surface-subtle)]" />
         ) : (
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart
               key={chartKey}
               data={data}
-              margin={{ top: 16, right: 8, left: -4, bottom: 0 }}
+              margin={{ top: 16, right: 8, left: 0, bottom: 0 }}
               onClick={(state) => {
                 if (isResettingRef.current) return;
                 const point = getActiveDatum(state, data);
@@ -202,7 +202,7 @@ export function InverterCurveChart({ data }: { data: SunCurvePoint[] }) {
               <defs>
                 {SERIES.map((s) => (
                   <linearGradient key={s.key} id={`grad-${s.key}`} x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor={s.color} stopOpacity={0.25} />
+                    <stop offset="0%" stopColor={s.color} stopOpacity={0.2} />
                     <stop offset="100%" stopColor={s.color} stopOpacity={0.0} />
                   </linearGradient>
                 ))}
@@ -218,20 +218,20 @@ export function InverterCurveChart({ data }: { data: SunCurvePoint[] }) {
                   "17:00", "18:00", "19:00", "20:00"
                 ]}
                 tickFormatter={(val: string) => val ? val.slice(0, 5) : ""}
-                tick={{ fontSize: 11, fill: "#9ca3af" }}
+                tick={{ fontSize: 12, fill: "var(--muted-foreground)" }}
               />
               <YAxis
                 tickLine={false}
                 axisLine={false}
-                width={56}
+                width={52}
                 domain={yAxisConfig.domain}
                 ticks={yAxisConfig.ticks}
                 tickFormatter={(val) => `${val} kW`}
-                tick={{ fontSize: 11, fill: "#9ca3af" }}
+                tick={{ fontSize: 12, fill: "var(--muted-foreground)" }}
               />
               <Tooltip content={<InverterCurveTooltip locale={locale} onActivePoint={setInspectedPoint} />} />
               <Legend
-                wrapperStyle={{ fontSize: 11, paddingTop: 8 }}
+                wrapperStyle={{ fontSize: 12, paddingTop: 8 }}
                 formatter={(value) => SERIES.find((s) => s.key === value)?.label ?? value}
               />
 

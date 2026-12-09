@@ -16,7 +16,7 @@ Minha família tem uma pequena usina solar com três inversores de duas marcas d
 
 O Solar Hub junta tudo isso em um dashboard. Um coletor pequeno em Python, rodando em um Orange Pi, lê os inversores direto na rede de casa, envia as leituras para o Supabase e também busca os dados de fatura e de créditos no portal da cooperativa algumas vezes por dia. Um dashboard em Next.js mostra a geração, os detalhes de cada inversor, os créditos, as faturas e uma análise diária escrita pelo Google Gemini a partir desses números.
 
-**Demonstração:** [solar-hub-diego-2112.vercel.app/demo](https://solar-hub-diego-2112.vercel.app/demo). Roda com dados de exemplo embutidos, não pede login e tem botão para trocar entre EN e PT.
+**Demonstração:** [solar-hub-diego-2112.vercel.app/demo](https://solar-hub-diego-2112.vercel.app/demo). Roda com dados de exemplo embutidos, não pede login e tem seletores de idioma (PT / EN) e tema (Claro / Escuro).
 
 ## Demonstração
 
@@ -28,11 +28,11 @@ Telas capturadas da [demonstração](https://solar-hub-diego-2112.vercel.app/dem
 
 <br />
 
-| Placas e inversores | Cooperativa |
+| Sistema e inversores | Conta de luz e créditos |
 | :---: | :---: |
-| <img src="docs/images/placas.png" alt="Página dos inversores" width="420" /> | <img src="docs/images/cooperativa.png" alt="Faturas e créditos de energia" width="420" /> |
-| **Análise combinada e consultor IA** | **Mobile** |
-| <img src="docs/images/analise.png" alt="Análise combinada com o consultor IA" width="420" /> | <img src="docs/images/mobile-inicio.png" alt="Página inicial no celular" width="210" /> |
+| <img src="docs/images/placas.png" alt="Página do sistema e inversores" width="420" /> | <img src="docs/images/cooperativa.png" alt="Faturas e créditos de energia" width="420" /> |
+| **Análise e consultor IA** | **Mobile** |
+| <img src="docs/images/analise.png" alt="Análise com o consultor IA" width="420" /> | <img src="docs/images/mobile-inicio.png" alt="Página inicial no celular" width="210" /> |
 
 ## O que ele faz
 

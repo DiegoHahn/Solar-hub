@@ -70,7 +70,7 @@ describe("demo/queries", () => {
 
       expect(result.titular).toBe("Demo Account");
       expect(result.cpf).toBe("000.000.000-00");
-      expect(result.distribuidora).toBe("Cooperaliança (Içara/SC)");
+      expect(result.distribuidora).toBe("Cooperaliança");
 
       const generator = result.unidades_consumidoras[result.generator_uc!];
       expect(generator.geracao_distribuida?.PotenciaInstalada).toBeGreaterThan(0);

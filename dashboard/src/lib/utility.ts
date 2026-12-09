@@ -26,12 +26,6 @@ export function getGeneratorUc(utilityData: UtilityDataRow | null | undefined): 
   return code ? utilityData.unidades_consumidoras[code] : undefined;
 }
 
-/** Masks Consumer Unit code leaving only the last 4 digits visible (e.g., "••••1234"). */
-export function maskUcCode(code: string | null | undefined): string {
-  if (!code) return "—";
-  return code.length > 4 ? `••••${code.slice(-4)}` : code;
-}
-
 /** Tariff per kWh in force, or null before the collector has stored one. */
 export function getTariffPerKwh(utilityData: UtilityDataRow | null | undefined): number | null {
   const value = utilityData?.tarifa_referencia?.tarifa_kwh;

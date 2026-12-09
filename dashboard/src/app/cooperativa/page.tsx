@@ -1,12 +1,23 @@
-import { RiWallet3Line, RiFileTextLine, RiBuilding2Line, RiCalendarEventLine } from "@remixicon/react";
+import { RiCalendarEventLine } from "@remixicon/react";
 import { Card } from "@/components/Card";
-import { Badge } from "@/components/Badge";
-import { StatCard } from "@/components/StatCard";
 import { EnergyBalanceChart } from "@/components/EnergyBalanceChart";
 import { GdExtractList } from "@/components/GdExtractList";
 import { getDataSource } from "@/lib/dataSource";
-import { getGeneratorUc, getTariffPerKwh, maskUcCode, holderFirstName, tariffFlagVariant, translateTariffFlag } from "@/lib/utility";
-import { formatCurrency, formatCurrencyEstimate, formatNumber, formatPortalDate, formatTariff } from "@/i18n";
+import {
+  getGeneratorUc,
+  getTariffPerKwh,
+  holderFirstName,
+  tariffFlagVariant,
+  translateTariffFlag,
+} from "@/lib/utility";
+import {
+  formatCurrency,
+  formatCurrencyEstimate,
+  formatNumber,
+  formatPortalDate,
+  formatTariff,
+  interpolate,
+} from "@/i18n";
 import { getServerI18n } from "@/i18n/server";
 
 export const dynamic = "force-dynamic";
@@ -20,12 +31,12 @@ export default async function CooperativaPage() {
 
   if (!utilityData || !uc) {
     return (
-      <main className="mx-auto max-w-4xl px-4 py-8 md:py-10">
-        <h1 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-50">
-          {t.utility.title}
+      <main className="mx-auto max-w-3xl space-y-5 px-4 py-6 md:py-10">
+        <h1 className="text-2xl font-bold tracking-tight text-[var(--foreground)]">
+          {t.nav.utility}
         </h1>
-        <Card className="mt-6">
-          <p className="text-sm text-gray-500 dark:text-gray-400">
+        <Card>
+          <p className="text-sm text-[var(--muted-foreground)]">
             {t.utility.noUtilityDataNotice.replace("{command}", "python collector/utility.py --pdf")}
           </p>
         </Card>
@@ -37,102 +48,129 @@ export default async function CooperativaPage() {
   const lastBill = uc.resumo_ultima_fatura;
   const tariffPerKwh = getTariffPerKwh(utilityData);
   const balanceKwh = gd?.ValorProximoSaldoVencer;
-  const reserveValue = balanceKwh !== undefined && tariffPerKwh !== null ? balanceKwh * tariffPerKwh : null;
+  const reserveValue =
+    balanceKwh !== undefined && tariffPerKwh !== null ? balanceKwh * tariffPerKwh : null;
 
   return (
-    <main className="mx-auto max-w-4xl space-y-6 px-4 py-6 md:py-8">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <main className="mx-auto max-w-3xl space-y-5 px-4 py-6 md:py-10">
+      {/* Header */}
+      <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-50">
-            {t.utility.title}
+          <h1 className="text-2xl font-bold tracking-tight text-[var(--foreground)]">
+            {t.nav.utility}
           </h1>
-          <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
-            {utilityData.distribuidora} · UC {maskUcCode(utilityData.generator_uc)} · {holderFirstName(utilityData.titular)}
+          <p className="mt-0.5 text-sm text-[var(--muted-foreground)]">
+            {utilityData.distribuidora}
+            {holderFirstName(utilityData.titular)
+              ? ` · ${holderFirstName(utilityData.titular)}`
+              : ""}
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          {bandeira && <Badge variant={tariffFlagVariant(bandeira)}>{translateTariffFlag(bandeira, t)}</Badge>}
-        </div>
-      </div>
 
-      {/* DG CREDIT BALANCE (Hero Card) */}
-      <Card className="relative overflow-hidden rounded-2xl border border-emerald-500/20 bg-gradient-to-br from-emerald-500/[0.07] via-transparent to-transparent p-5 dark:border-emerald-500/30 md:p-6">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-16 -top-16 size-64 rounded-full bg-emerald-500/10 blur-3xl"
-        />
+        {bandeira && (
+          <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--foreground)] shadow-2xs">
+            <span
+              className={
+                tariffFlagVariant(bandeira) === "success"
+                  ? "size-2 rounded-full bg-[var(--status-ok)]"
+                  : tariffFlagVariant(bandeira) === "error"
+                    ? "size-2 rounded-full bg-[var(--status-danger)]"
+                    : "size-2 rounded-full bg-[var(--status-warn)]"
+              }
+              aria-hidden="true"
+            />
+            {translateTariffFlag(bandeira, t)}
+          </span>
+        )}
+      </header>
+
+      {/* HERO CARD: Stored Credits (kWh first, clean warm/graphite surface) */}
+      <Card className="p-5 sm:p-6">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <p className="flex items-center gap-1.5 text-xs font-medium text-gray-500 dark:text-gray-400">
-              <RiWallet3Line className="size-4" />
-              {t.utility.accumulatedCreditBalance}
+            <p className="text-sm font-medium text-[var(--muted-foreground)]">
+              {t.overview.creditsStored}
             </p>
-            <p className="mt-1 text-4xl font-bold tabular-nums text-gray-900 dark:text-gray-50">
-              {balanceKwh !== undefined ? formatNumber(balanceKwh, locale) : "—"}
-              <span className="ml-1 text-lg font-medium text-gray-400 dark:text-gray-500">kWh</span>
-            </p>
-            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-              {reserveValue !== null && t.utility.inReserveGd.replace("{value}", formatCurrencyEstimate(reserveValue, locale))}
-            </p>
+            <div className="mt-1.5 flex items-baseline gap-2">
+              <span className="text-4xl sm:text-5xl font-bold tracking-tight tabular-nums text-[var(--foreground)]">
+                {balanceKwh !== undefined ? formatNumber(balanceKwh, locale) : "—"}
+              </span>
+              <span className="text-xl font-medium text-[var(--muted-foreground)]">
+                {t.common.kwh}
+              </span>
+            </div>
+            {reserveValue !== null && (
+              <p className="mt-1.5 text-sm text-[var(--muted-foreground)]">
+                {interpolate(t.overview.inReserveSimple, {
+                  val: formatCurrencyEstimate(reserveValue, locale),
+                })}
+              </p>
+            )}
           </div>
-          <div className="flex items-center gap-2 rounded-lg bg-amber-50 px-3 py-2 text-xs font-medium text-amber-700 dark:bg-amber-500/10 dark:text-amber-400">
-            <RiCalendarEventLine className="size-4 shrink-0" />
+
+          <div className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-soft)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent)]">
+            <RiCalendarEventLine className="size-4 shrink-0" aria-hidden="true" />
             {t.utility.partialExpiry.replace(
               "{date}",
-              gd?.ProximoSaldoVencer ? formatPortalDate(gd.ProximoSaldoVencer, locale) : t.utility.nextCycle
+              gd?.ProximoSaldoVencer
+                ? formatPortalDate(gd.ProximoSaldoVencer, locale)
+                : t.utility.nextCycle,
             )}
           </div>
         </div>
       </Card>
 
-      {/* KPI GRID */}
-      <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
-        <StatCard
-          icon={RiFileTextLine}
-          label={t.utility.currentInvoice}
-          value={lastBill?.ValorFatura !== undefined ? formatCurrency(Number(lastBill.ValorFatura), locale) : "—"}
-          hint={lastBill?.KwhReal !== undefined ? `${formatNumber(lastBill.KwhReal, locale)} kWh · ${formatPortalDate(lastBill.AnoMes, locale)}` : undefined}
-          accent="amber"
-        />
-        <StatCard
-          icon={RiCalendarEventLine}
-          label={t.utility.nextDueDate}
-          value={formatPortalDate(lastBill?.DataLProxima, locale)}
-          hint={t.utility.readingDate}
-          accent="blue"
-        />
-        <StatCard
-          icon={RiBuilding2Line}
-          label={t.utility.installedPower}
-          value={
-            gd?.PotenciaInstalada !== undefined
-              ? formatNumber(gd.PotenciaInstalada, locale, { minimumFractionDigits: 1 })
-              : "—"
-          }
-          unit="kWp"
-          hint={
-            gd?.PercentualFatUcGeradora !== undefined
-              ? t.utility.directedToThisUc.replace("{percent}", String(gd.PercentualFatUcGeradora))
-              : undefined
-          }
-          accent="emerald"
-        />
-        <StatCard
-          icon={RiWallet3Line}
-          label={t.utility.effectiveTariff}
-          value={tariffPerKwh !== null ? formatTariff(tariffPerKwh, locale) : "—"}
-          unit="/kWh"
-          hint={bandeira ? translateTariffFlag(bandeira, t) : "Rural B2"}
-          accent="violet"
-        />
+      {/* 3 CLEAN SUMMARY CARDS (Invoice, Next Reading, Effective Tariff) */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <Card className="p-5">
+          <p className="text-sm font-medium text-[var(--muted-foreground)]">
+            {t.overview.lastBill}
+          </p>
+          <p className="mt-2 text-2xl font-bold tracking-tight tabular-nums text-[var(--foreground)]">
+            {lastBill?.ValorFatura !== undefined
+              ? formatCurrency(Number(lastBill.ValorFatura), locale)
+              : "—"}
+          </p>
+          <p className="mt-1 text-xs text-[var(--muted-foreground)]">
+            {lastBill?.KwhReal !== undefined
+              ? `${formatNumber(lastBill.KwhReal, locale)} ${t.common.kwh} · ${formatPortalDate(lastBill.AnoMes, locale)}`
+              : "—"}
+          </p>
+        </Card>
+
+        <Card className="p-5">
+          <p className="text-sm font-medium text-[var(--muted-foreground)]">
+            {t.utility.readingDate}
+          </p>
+          <p className="mt-2 text-2xl font-bold tracking-tight tabular-nums text-[var(--foreground)]">
+            {formatPortalDate(lastBill?.DataLProxima, locale)}
+          </p>
+          <p className="mt-1 text-xs text-[var(--muted-foreground)]">
+            {utilityData.distribuidora}
+          </p>
+        </Card>
+
+        <Card className="p-5">
+          <p className="text-sm font-medium text-[var(--muted-foreground)]">
+            {t.utility.effectiveTariff}
+          </p>
+          <div className="mt-2 flex items-baseline gap-1">
+            <span className="text-2xl font-bold tracking-tight tabular-nums text-[var(--foreground)]">
+              {tariffPerKwh !== null ? formatTariff(tariffPerKwh, locale) : "—"}
+            </span>
+            <span className="text-xs font-medium text-[var(--muted-foreground)]">
+              /{t.common.kwh}
+            </span>
+          </div>
+          <p className="mt-1 text-xs text-[var(--muted-foreground)]">
+            {t.utility.ruralSubgroup} B2
+          </p>
+        </Card>
       </div>
 
-      {/* ENERGY BALANCE */}
+      {/* ENERGY BALANCE CHART */}
       {uc.balanco_energetico && (
-        <EnergyBalanceChart
-          data={uc.balanco_energetico}
-          currentBalanceKwh={balanceKwh}
-        />
+        <EnergyBalanceChart data={uc.balanco_energetico} />
       )}
 
       {/* DISTRIBUTED GENERATION STATEMENT */}

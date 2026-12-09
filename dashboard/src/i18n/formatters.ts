@@ -10,14 +10,6 @@ export function formatNumber(
   return new Intl.NumberFormat(intlLocale, options).format(value);
 }
 
-export function formatKwh(value: number, locale: Locale = DEFAULT_LOCALE): string {
-  return `${formatNumber(value, locale, { maximumFractionDigits: 1 })} kWh`;
-}
-
-export function formatKw(value: number, locale: Locale = DEFAULT_LOCALE): string {
-  return `${formatNumber(value, locale, { maximumFractionDigits: 2 })} kW`;
-}
-
 export function formatCurrency(
   value: number,
   locale: Locale = DEFAULT_LOCALE,

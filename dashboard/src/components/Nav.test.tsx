@@ -58,13 +58,13 @@ describe("Nav", () => {
   it("renders all navigation links", async () => {
     render(<Nav />);
 
-    const homeLinks = screen.getAllByRole("link", { name: /Visão Geral|Início/i });
+    const homeLinks = screen.getAllByRole("link", { name: /Início/i });
     expect(homeLinks.length).toBeGreaterThan(0);
 
-    const panelsLinks = screen.getAllByRole("link", { name: /Inversores|Placas/i });
+    const panelsLinks = screen.getAllByRole("link", { name: /Sistema/i });
     expect(panelsLinks.length).toBeGreaterThan(0);
 
-    const coopLinks = screen.getAllByRole("link", { name: /Cooperativa/i });
+    const coopLinks = screen.getAllByRole("link", { name: /Conta de Luz/i });
     expect(coopLinks.length).toBeGreaterThan(0);
 
     const analiseLinks = screen.getAllByRole("link", { name: /Análise/i });
@@ -75,9 +75,9 @@ describe("Nav", () => {
     currentPathname = "/placas";
     render(<Nav />);
 
-    const panelsLinks = screen.getAllByRole("link", { name: /Inversores|Placas/i });
-    // On desktop nav, active item gets text-amber-500
-    expect(panelsLinks[0]).toHaveClass("text-amber-500");
+    const panelsLinks = screen.getAllByRole("link", { name: /Sistema/i });
+    // On desktop nav, active item gets text-[var(--accent)]
+    expect(panelsLinks[0]).toHaveClass("text-[var(--accent)]");
   });
 
   it("displays authenticated user email", async () => {
@@ -126,10 +126,10 @@ describe("Nav", () => {
     fireEvent.click(enButtons[0]);
 
     await waitFor(() => {
-      expect(screen.getAllByRole("link", { name: /Overview/i }).length).toBeGreaterThan(0);
-      expect(screen.getAllByRole("link", { name: /Inverters/i }).length).toBeGreaterThan(0);
-      expect(screen.getAllByRole("link", { name: /Utility/i }).length).toBeGreaterThan(0);
-      expect(screen.getAllByRole("link", { name: /Analysis/i }).length).toBeGreaterThan(0);
+      expect(screen.getAllByRole("link", { name: /Home/i }).length).toBeGreaterThan(0);
+      expect(screen.getAllByRole("link", { name: /System/i }).length).toBeGreaterThan(0);
+      expect(screen.getAllByRole("link", { name: /Utility Bill/i }).length).toBeGreaterThan(0);
+      expect(screen.getAllByRole("link", { name: /Insights/i }).length).toBeGreaterThan(0);
       expect(screen.getAllByRole("button", { name: /Sign out/i }).length).toBeGreaterThan(0);
     });
   });

@@ -7,7 +7,6 @@ import {
   getGeneratorUc,
   getTariffPerKwh,
   holderFirstName,
-  maskUcCode,
   tariffFlagVariant,
   translateTariffFlag,
 } from "./utility";
@@ -129,18 +128,6 @@ describe("getGeneratorUc", () => {
       },
     });
     expect(getGeneratorUc(rowSemGenerator)).toBeUndefined();
-  });
-});
-
-describe("maskUcCode", () => {
-  it("keeps only the last 4 digits visible", () => {
-    expect(maskUcCode("9876543210")).toBe("••••3210");
-  });
-
-  it("displays em-dash when empty and does not mask short codes", () => {
-    expect(maskUcCode(null)).toBe("—");
-    expect(maskUcCode("")).toBe("—");
-    expect(maskUcCode("123")).toBe("123");
   });
 });
 

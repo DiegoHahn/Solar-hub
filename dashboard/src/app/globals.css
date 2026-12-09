@@ -85,13 +85,37 @@
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f3ec;
+  --surface: #fffdf9;
+  --surface-subtle: #f1ebe1;
+  --border-subtle: #e6dfd3;
+  --foreground: #26201a;
+  --muted-foreground: #6e6357;
+  --accent: #9a4f0c;
+  --accent-soft: #f9ead8;
+  --status-ok: #3f7d58;
+  --status-warn: #b86214;
+  --status-danger: #b83b35;
+  --chart-solar: #b86214;
+  --chart-sky: #2c4f78;
+  --chart-stone: #4f9460;
 }
 
 .dark {
-  --background: #030712;
-  --foreground: #ededed;
+  --background: #111113;
+  --surface: #191a1d;
+  --surface-subtle: #222328;
+  --border-subtle: #2a2b30;
+  --foreground: #f4f4f5;
+  --muted-foreground: #a1a1aa;
+  --accent: #f59e0b;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+  --status-ok: #5cb882;
+  --status-warn: #f59e0b;
+  --status-danger: #e06c65;
+  --chart-solar: #f59e0b;
+  --chart-sky: #6ea0d0;
+  --chart-stone: #9fd0a6;
 }
 
 body {

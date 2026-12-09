@@ -21,6 +21,8 @@ import { useI18n, type Locale } from "@/i18n";
 interface SunCurveChartProps {
   data: SunCurvePoint[];
   nominalCapKw?: number;
+  /** Calm, embedded variant used on the minimalist Home screen. */
+  minimal?: boolean;
 }
 
 interface CustomTooltipProps {
@@ -101,7 +103,7 @@ export function SunCurveTooltip({
   );
 }
 
-export function SunCurveChart({ data, nominalCapKw = 16.0 }: SunCurveChartProps) {
+export function SunCurveChart({ data, nominalCapKw = 16.0, minimal = false }: SunCurveChartProps) {
   const { t, locale } = useI18n();
   const isMounted = useIsClient();
   const [inspectedPoint, setInspectedPoint] = useState<SunCurvePoint | null>(null);
@@ -144,6 +146,90 @@ export function SunCurveChart({ data, nominalCapKw = 16.0 }: SunCurveChartProps)
   const displayPoint = inspectedPoint || peakPoint;
   const displayKw = displayPoint.power_kw ?? 0;
   const isInspecting = inspectedPoint !== null;
+
+  if (minimal) {
+    return (
+      <div className="pt-4 border-t border-[var(--border-subtle)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span className="text-xs font-medium text-[var(--muted-foreground)]">
+            {t.overview.productionToday}
+          </span>
+          <span className="text-xs tabular-nums text-[var(--muted-foreground)]">
+            {peakKw > 0
+              ? `${t.inverters.peak}: ${peakKw.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} kW (${peakPoint.time})`
+              : "—"}
+          </span>
+        </div>
+
+        <div className="h-44 w-full">
+          {!isMounted ? (
+            <div className="size-full animate-pulse rounded-xl bg-[var(--surface-subtle)]" />
+          ) : (
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart
+                key={chartKey}
+                data={data}
+                margin={{ top: 10, right: 8, left: 0, bottom: 0 }}
+              >
+                <defs>
+                  <linearGradient id="minimalSunGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="var(--accent)" stopOpacity={0.24} />
+                    <stop offset="100%" stopColor="var(--accent)" stopOpacity={0.0} />
+                  </linearGradient>
+                </defs>
+
+                <XAxis
+                  dataKey="time"
+                  tickLine={false}
+                  axisLine={false}
+                  ticks={["06:00", "09:00", "12:00", "15:00", "18:00"]}
+                  tickFormatter={(val: string) => (val ? `${val.slice(0, 2)}h` : "")}
+                  tick={{ fontSize: 12, fill: "var(--muted-foreground)" }}
+                />
+
+                <YAxis
+                  tickLine={false}
+                  axisLine={false}
+                  width={52}
+                  domain={yAxisConfig.domain}
+                  ticks={yAxisConfig.ticks}
+                  tickFormatter={(val) => `${val} kW`}
+                  tick={{ fontSize: 12, fill: "var(--muted-foreground)" }}
+                />
+
+                <Tooltip
+                  content={({ active, payload, label }) => {
+                    if (!active || !payload || !payload.length) return null;
+                    const pt = payload[0].payload as SunCurvePoint;
+                    if (pt.power_kw === null || pt.power_kw === undefined) return null;
+                    return (
+                      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3 py-2 text-xs shadow-md">
+                        <span className="text-[var(--muted-foreground)]">{label}</span>
+                        <p className="mt-0.5 text-sm font-bold tabular-nums text-[var(--foreground)]">
+                          {pt.power_kw.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} kW
+                        </p>
+                      </div>
+                    );
+                  }}
+                  cursor={{ stroke: "var(--accent)", strokeWidth: 1, strokeDasharray: "3 3" }}
+                />
+
+                <Area
+                  type="monotone"
+                  dataKey="power_kw"
+                  stroke="var(--accent)"
+                  strokeWidth={2.5}
+                  fill="url(#minimalSunGradient)"
+                  connectNulls={false}
+                  animationDuration={700}
+                />
+              </AreaChart>
+            </ResponsiveContainer>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <Card className="relative overflow-hidden p-4 md:p-6">
