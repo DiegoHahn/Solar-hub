@@ -18,7 +18,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-const STALE_THRESHOLD_MIN = 30;
+const STALE_THRESHOLD_MIN = 60;
 
 export default async function Home() {
   const [{ t, locale }, ds] = await Promise.all([getServerI18n(), getDataSource()]);

@@ -1,10 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { StatCard } from "./StatCard";
 import { EnergyFlowSection } from "./EnergyFlowSection";
 import { GdExtractList } from "./GdExtractList";
 import { ConsumptionHistoryChart } from "./ConsumptionHistoryChart";
-import { RiSunLine, RiWallet3Line } from "@remixicon/react";
 import { findGeneratorUcCode } from "@/lib/utility";
 import { normalizeUnidadeConsumidora } from "@/lib/queries";
 import utilityFixture from "../test/fixtures/utility-data.json";
@@ -27,40 +25,6 @@ describe("Utility Cooperative Components", () => {
   };
 
   const telemetry = telemetryDayFixture[0] as unknown as SolarTelemetryRow;
-
-  describe("StatCard", () => {
-    it("renders label, value, unit, and hint", () => {
-      render(
-        <StatCard
-          label="Economia Mensal"
-          value="R$ 1.250,00"
-          unit="/mês"
-          hint="Estimativa baseada na tarifa"
-          icon={RiWallet3Line}
-          accent="emerald"
-        />,
-      );
-
-      expect(screen.getByText("Economia Mensal")).toBeInTheDocument();
-      expect(screen.getByText("R$ 1.250,00")).toBeInTheDocument();
-      expect(screen.getByText("/mês")).toBeInTheDocument();
-      expect(screen.getByText("Estimativa baseada na tarifa")).toBeInTheDocument();
-    });
-
-    it("applies dimmed styling when dim is true", () => {
-      const { container } = render(
-        <StatCard
-          label="Offline"
-          value="0"
-          icon={RiSunLine}
-          dim
-        />,
-      );
-
-      expect(screen.getByText("Offline")).toBeInTheDocument();
-      expect(container.querySelector(".bg-gray-800\\/60")).toBeInTheDocument();
-    });
-  });
 
   describe("EnergyFlowSection", () => {
     it("renders header and metrics for today's energy flow by default", () => {

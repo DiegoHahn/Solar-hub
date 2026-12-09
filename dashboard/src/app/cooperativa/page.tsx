@@ -7,6 +7,7 @@ import {
   getGeneratorUc,
   getTariffPerKwh,
   holderFirstName,
+  tariffFlagVariant,
   translateTariffFlag,
 } from "@/lib/utility";
 import {
@@ -68,7 +69,16 @@ export default async function CooperativaPage() {
 
         {bandeira && (
           <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--foreground)] shadow-2xs">
-            <span className="size-2 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+            <span
+              className={
+                tariffFlagVariant(bandeira) === "success"
+                  ? "size-2 rounded-full bg-[var(--status-ok)]"
+                  : tariffFlagVariant(bandeira) === "error"
+                    ? "size-2 rounded-full bg-[var(--status-danger)]"
+                    : "size-2 rounded-full bg-[var(--status-warn)]"
+              }
+              aria-hidden="true"
+            />
             {translateTariffFlag(bandeira, t)}
           </span>
         )}

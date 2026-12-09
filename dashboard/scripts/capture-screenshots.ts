@@ -37,6 +37,7 @@ async function startServer(): Promise<ChildProcess> {
     env: { ...process.env, DEMO_NOW: demoNow },
     stdio: "ignore",
     detached: false,
+    shell: process.platform === "win32",
   });
 
   const startTime = Date.now();
@@ -60,11 +61,11 @@ async function capture() {
   const browser = await chromium.launch();
 
   try {
-    // 1. Desktop - 1440x900, Dark Theme
+    // 1. Desktop - 1440x900, Warm Light Theme (default)
     console.log("[Screenshot] Capturing desktop pages (1440x900)...");
     const desktopContext = await browser.newContext({
       viewport: { width: 1440, height: 900 },
-      colorScheme: "dark",
+      colorScheme: "light",
     });
     await desktopContext.addCookies([LOCALE_COOKIE]);
 
@@ -115,13 +116,13 @@ async function capture() {
 
     await desktopContext.close();
 
-    // 2. Mobile - 390x844 (iPhone 14 / standard mobile viewport), Dark Theme
+    // 2. Mobile - 390x844 (iPhone 14 / standard mobile viewport), Warm Light Theme
     console.log("[Screenshot] Capturing Mobile (390x844)...");
     const mobileContext = await browser.newContext({
       viewport: { width: 390, height: 844 },
       isMobile: true,
       hasTouch: true,
-      colorScheme: "dark",
+      colorScheme: "light",
     });
     await mobileContext.addCookies([LOCALE_COOKIE]);
 

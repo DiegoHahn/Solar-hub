@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { useTheme } from "next-themes";
 import { RiSunLine, RiMoonLine } from "@remixicon/react";
 import { cx } from "@/lib/utils";
@@ -18,6 +19,19 @@ export function ThemeToggle({
   const mounted = useIsClient();
 
   const isDark = mounted ? resolvedTheme === "dark" : false;
+
+  // Keep mobile browser status bar color in sync with the in-app theme toggle
+  useEffect(() => {
+    if (!mounted) return;
+    const color = isDark ? "#111113" : "#f7f3ec";
+    let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]:not([media])');
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.name = "theme-color";
+      document.head.appendChild(meta);
+    }
+    meta.content = color;
+  }, [mounted, isDark]);
 
   if (compact) {
     return (

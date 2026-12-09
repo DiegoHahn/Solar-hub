@@ -47,7 +47,7 @@ test.describe("Authenticated flows with real data", () => {
     await page.goto("/placas");
     await expect(page).toHaveURL("/placas");
 
-    await expect(page.getByRole("heading", { name: ptBR.inverters.title })).toBeVisible();
+    await expect(page.getByRole("heading", { name: ptBR.nav.inverters })).toBeVisible();
     await expect(page.getByText(ptBR.inverters.engineeringTitle)).toBeVisible();
     await expect(page.locator("p", { hasText: /Inversor 1/i })).toBeVisible({ timeout: 10000 });
   });
@@ -56,8 +56,8 @@ test.describe("Authenticated flows with real data", () => {
     await page.goto("/cooperativa");
     await expect(page).toHaveURL("/cooperativa");
 
-    await expect(page.getByText("Cooperativa").first()).toBeVisible();
-    await expect(page.getByText(/Saldo de créditos|Extrato/i).first()).toBeVisible({ timeout: 10000 });
+    await expect(page.getByRole("heading", { name: ptBR.nav.utility })).toBeVisible();
+    await expect(page.getByText(/Créditos acumulados|Extrato/i).first()).toBeVisible({ timeout: 10000 });
   });
 
   test("redirects a signed-in user from /login back to /", async ({ page }) => {

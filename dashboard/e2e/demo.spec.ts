@@ -25,7 +25,7 @@ test.describe("Demo mode", () => {
       page.getByText("Modo demonstração — dados fictícios"),
     ).toBeVisible();
 
-    await expect(page.getByText("Usina Solar").first()).toBeVisible();
+    await expect(page.getByRole("heading", { name: ptBR.overview.homeTitle })).toBeVisible();
     await expect(page.getByText(ptBR.nav.guestDemo, { exact: true }).first()).toBeVisible();
 
     const svgCharts = page.locator(".recharts-responsive-container svg");
@@ -41,7 +41,7 @@ test.describe("Demo mode", () => {
     await page.goto("/placas");
     await expect(page).toHaveURL("/placas");
     await expect(
-      page.getByRole("heading", { name: ptBR.inverters.title }),
+      page.getByRole("heading", { name: ptBR.nav.inverters }),
     ).toBeVisible();
     await expect(
       page.getByText(ptBR.inverters.engineeringTitle),
@@ -49,7 +49,7 @@ test.describe("Demo mode", () => {
 
     await page.goto("/cooperativa");
     await expect(page).toHaveURL("/cooperativa");
-    await expect(page.getByText("Cooperativa").first()).toBeVisible();
+    await expect(page.getByRole("heading", { name: ptBR.nav.utility })).toBeVisible();
 
     await page.goto("/combinada");
     await expect(page).toHaveURL("/combinada");

@@ -91,7 +91,10 @@ export function EnergyBalanceTooltip({
 
         <div className="flex items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-1 text-[var(--foreground)] font-medium">
           <span>{netLabel}</span>
-          <span className="tabular-nums font-semibold">
+          <span
+            className="tabular-nums font-semibold"
+            style={{ color: isSuperavit ? "var(--chart-solar)" : "var(--status-danger)" }}
+          >
             {isSuperavit ? "+" : ""}
             {formatNumber(point.liquido_kwh, locale)} kWh
           </span>
@@ -368,8 +371,8 @@ export function EnergyBalanceChart({ data: rawData }: EnergyBalanceChartProps) {
                 {data.map((entry, index) => (
                   <Cell
                     key={`cell-${index}`}
-                    fill={entry.liquido_kwh >= 0 ? "var(--accent)" : "var(--muted-foreground)"}
-                    fillOpacity={entry.liquido_kwh >= 0 ? 1 : 0.55}
+                    fill={entry.liquido_kwh >= 0 ? "var(--chart-solar)" : "var(--status-danger)"}
+                    fillOpacity={entry.liquido_kwh >= 0 ? 1 : 0.85}
                   />
                 ))}
               </Bar>
