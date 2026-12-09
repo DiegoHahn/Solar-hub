@@ -50,7 +50,9 @@ export default async function Home() {
     tariffPerKwh !== null ? formatCurrency(geradoHojeKwh * tariffPerKwh, locale) : null;
 
   const telemetryAgeMin = telemetry ? minutesSince(telemetry.recorded_at) : null;
-  const isStale = telemetryAgeMin !== null && telemetryAgeMin > STALE_THRESHOLD_MIN;
+  // Demo telemetry is generated for the demo clock (which DEMO_NOW can pin), so it is never stale.
+  const isStale =
+    !ds.isDemo && telemetryAgeMin !== null && telemetryAgeMin > STALE_THRESHOLD_MIN;
 
   const updatedTime = telemetry
     ? new Date(telemetry.recorded_at).toLocaleTimeString(locale === "pt-BR" ? "pt-BR" : "en-US", {
