@@ -140,8 +140,8 @@ export function Nav({ isDemo = false }: { isDemo?: boolean }) {
       </nav>
 
       {/* Mobile: top header with logo, theme toggle, language toggle and discreet sign out */}
-      {/* pt adds the status bar height when installed on the home screen (viewport-fit=cover) */}
-      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--surface)]/95 px-4 pb-2.5 pt-[calc(0.625rem_+_env(safe-area-inset-top))] backdrop-blur-sm md:hidden">
+      {/* Solid surface + extra top padding keeps the header clear of iOS status bar / Dynamic Island glass */}
+      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--surface)] px-4 pb-3 pt-[calc(0.875rem_+_env(safe-area-inset-top))] md:hidden">
         <span className="flex items-center gap-2 text-base font-semibold tracking-tight text-[var(--foreground)]">
           <Image src="/logo.png" alt="" width={24} height={24} className="shrink-0" priority />
           Solar Hub

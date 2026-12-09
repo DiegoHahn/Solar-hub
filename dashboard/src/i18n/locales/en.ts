@@ -55,6 +55,8 @@ export const en: Translations = {
     lastBill: "Latest utility bill",
     nextReading: "Next reading on {date}",
     productionToday: "Production throughout today",
+    systemHealth: "System health",
+    invertersActive: "{active} of {total} inverters active",
   },
   inverters: {
     title: "Inverter Fleet",

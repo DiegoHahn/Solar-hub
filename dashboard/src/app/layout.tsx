@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
     manifest: "/manifest.webmanifest",
     icons: { apple: "/icons/apple-touch-icon.png" },
     // iOS does not read the manifest: these tags make "Add to Home Screen" open full screen.
-    appleWebApp: { capable: true, title: "Solar Hub", statusBarStyle: "black-translucent" },
+    appleWebApp: { capable: true, title: "Solar Hub", statusBarStyle: "default" },
   };
 }
 

@@ -59,6 +59,8 @@ export interface Translations {
     lastBill: string;
     nextReading: string;
     productionToday: string;
+    systemHealth: string;
+    invertersActive: string;
   };
   inverters: {
     title: string;
