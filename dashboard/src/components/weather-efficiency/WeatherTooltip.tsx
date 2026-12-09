@@ -31,27 +31,27 @@ export function WeatherTooltip({ active, payload, onActivePoint, renderIcon, loc
   const conditionLabel = t.weather[p.conditionKey];
 
   return (
-    <div className="hidden md:block rounded-xl border border-gray-800 bg-gray-950/95 p-3 text-xs text-gray-100 shadow-2xl backdrop-blur-md">
-      <div className="flex items-center gap-1.5 font-bold text-gray-200">
+    <div className="hidden md:block rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-3 text-xs text-[var(--foreground)] shadow-lg">
+      <div className="flex items-center gap-1.5 font-semibold text-[var(--foreground)] border-b border-[var(--border-subtle)] pb-1.5">
         {renderIcon(p.icon)}
         <span>{dayOfWeek}, {formattedDate} — {conditionLabel}</span>
       </div>
       <div className="mt-2 space-y-1">
-        <div className="flex justify-between gap-4 text-amber-400">
+        <div className="flex justify-between gap-4 text-[var(--chart-solar)]">
           <span>{p.isReal ? t.combined.tooltipRealGeneration : t.combined.tooltipEstimatedGeneration}</span>
-          <strong>{formatNumber(p.estimatedKwh, locale, { minimumFractionDigits: 1 })} kWh</strong>
+          <strong className="tabular-nums">{formatNumber(p.estimatedKwh, locale, { minimumFractionDigits: 1 })} kWh</strong>
         </div>
-        <div className="flex justify-between gap-4 text-cyan-400">
+        <div className="flex justify-between gap-4 text-[var(--chart-sky)]">
           <span>{t.combined.tooltipSolarIrradiation}</span>
-          <strong>{formatNumber(p.solarRadiationHsp, locale, { minimumFractionDigits: 1 })} h (kWh/m²)</strong>
+          <strong className="tabular-nums">{formatNumber(p.solarRadiationHsp, locale, { minimumFractionDigits: 1 })} h (kWh/m²)</strong>
         </div>
-        <div className="flex justify-between gap-4 text-gray-400">
+        <div className="flex justify-between gap-4 text-[var(--muted-foreground)]">
           <span>{t.combined.tooltipSunshineHours}</span>
-          <strong>{formatNumber(p.sunshineHours, locale, { minimumFractionDigits: 1 })} h</strong>
+          <strong className="tabular-nums text-[var(--foreground)]">{formatNumber(p.sunshineHours, locale, { minimumFractionDigits: 1 })} h</strong>
         </div>
-        <div className="flex justify-between gap-4 text-blue-400">
+        <div className="flex justify-between gap-4 text-[var(--muted-foreground)]">
           <span>{t.combined.tooltipPrecipitation}</span>
-          <strong>{formatNumber(p.precipitationMm, locale)} mm</strong>
+          <strong className="tabular-nums text-[var(--foreground)]">{formatNumber(p.precipitationMm, locale)} mm</strong>
         </div>
       </div>
     </div>

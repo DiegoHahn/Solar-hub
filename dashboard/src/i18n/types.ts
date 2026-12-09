@@ -48,6 +48,10 @@ export interface Translations {
     guestDemo: string;
     language: string;
     toggleLanguage: string;
+    theme: string;
+    lightMode: string;
+    darkMode: string;
+    toggleTheme: string;
   };
   demo: {
     badge: string;
@@ -86,6 +90,23 @@ export interface Translations {
     inReserve: string;
     staleTelemetryAlert: string;
     noTelemetryYet: string;
+    homeTitle: string;
+    updatedAt: string;
+    generatingNormally: string;
+    generatingPeak: string;
+    notGeneratingNow: string;
+    nightStandby: string;
+    energyGeneratedToday: string;
+    nowPower: string;
+    creditsStored: string;
+    inReserveSimple: string;
+    lastBill: string;
+    nextReading: string;
+    equipmentSummary: string;
+    peakTodayShort: string;
+    viewTechnicalDetails: string;
+    viewUtilityBill: string;
+    productionToday: string;
   };
   inverters: {
     title: string;

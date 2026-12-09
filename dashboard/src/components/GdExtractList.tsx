@@ -2,11 +2,9 @@
 
 import { useState, useMemo, useRef } from "react";
 import { Card } from "@/components/Card";
-import { Badge } from "@/components/Badge";
 import {
   RiArrowUpCircleLine,
   RiArrowDownCircleLine,
-  RiFileList3Line,
   RiSearchLine,
   RiCloseLine,
 } from "@remixicon/react";
@@ -28,18 +26,15 @@ export function GdExtractList({ entries }: GdExtractListProps) {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
-  // Filter entries
   const filteredEntries = useMemo(() => {
     if (!entries) return [];
 
     return entries.filter((e) => {
-      // Type filter
       if (filter === "injetada" && e.tipo !== "injetada") return false;
       if (filter === "compensada" && e.tipo !== "compensada") return false;
       if (filter === "gd1" && e.grupo !== 1) return false;
       if (filter === "gd2" && e.grupo !== 2) return false;
 
-      // Search filter (month or year)
       if (search.trim()) {
         const q = search.trim().toLowerCase();
         const matchesMes = e.mes.toLowerCase().includes(q);
@@ -51,7 +46,6 @@ export function GdExtractList({ entries }: GdExtractListProps) {
     });
   }, [entries, filter, search]);
 
-  // Counts for filter chips
   const counts = useMemo(() => {
     if (!entries) return { todos: 0, injetada: 0, compensada: 0, gd1: 0, gd2: 0 };
     return {
@@ -63,7 +57,6 @@ export function GdExtractList({ entries }: GdExtractListProps) {
     };
   }, [entries]);
 
-  // Infinite scroll
   const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
     const { scrollTop, scrollHeight, clientHeight } = e.currentTarget;
     if (scrollHeight - scrollTop - clientHeight < 80) {
@@ -93,41 +86,38 @@ export function GdExtractList({ entries }: GdExtractListProps) {
 
   if (!entries || entries.length === 0) return null;
 
+  const chipClass = (active: boolean) =>
+    active
+      ? "rounded-full border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-3 py-1 font-semibold text-[var(--accent)] transition-colors"
+      : "rounded-full border border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-3 py-1 font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]";
+
   return (
-    <Card className="p-4 md:p-6 space-y-4">
+    <Card className="p-5 sm:p-6 space-y-4">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <div className="flex items-center gap-2">
-            <RiFileList3Line className="size-4 text-blue-500" />
-            <h2 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-              {t.utility.gdExtractTitle}
-            </h2>
-          </div>
-          <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+          <h2 className="text-base font-semibold text-[var(--foreground)]">
+            {t.utility.gdExtractTitle}
+          </h2>
+          <p className="mt-0.5 text-xs text-[var(--muted-foreground)]">
             {t.utility.gdExtractDesc}
           </p>
         </div>
 
-        <div className="text-xs text-gray-400 dark:text-gray-500 self-start sm:self-auto">
+        <div className="text-xs text-[var(--muted-foreground)] self-start sm:self-auto">
           {t.utility.showingEntries
             .replace("{visible}", String(visibleEntries.length))
             .replace("{total}", String(filteredEntries.length))}
         </div>
       </div>
 
-      {/* Filter and search bar */}
-      <div className="flex flex-col gap-2.5 pt-1">
-        {/* Filter chips */}
-        <div className="flex flex-wrap items-center gap-1.5 text-xs">
+      {/* Filter chips & search */}
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-center gap-2 text-xs">
           <button
             type="button"
             onClick={() => handleFilterChange("todos")}
-            className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
-              filter === "todos"
-                ? "bg-blue-600 text-white dark:bg-blue-500"
-                : "bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-900 dark:text-gray-400 dark:hover:bg-gray-800"
-            }`}
+            className={chipClass(filter === "todos")}
           >
             {t.utility.filterAll.replace("{count}", String(counts.todos))}
           </button>
@@ -135,37 +125,23 @@ export function GdExtractList({ entries }: GdExtractListProps) {
           <button
             type="button"
             onClick={() => handleFilterChange("injetada")}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition-colors ${
-              filter === "injetada"
-                ? "bg-emerald-600 text-white dark:bg-emerald-500"
-                : "bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-900 dark:text-gray-400 dark:hover:bg-gray-800"
-            }`}
+            className={chipClass(filter === "injetada")}
           >
-            <span className="size-1.5 rounded-full bg-emerald-400" />
             {t.utility.filterInjected.replace("{count}", String(counts.injetada))}
           </button>
 
           <button
             type="button"
             onClick={() => handleFilterChange("compensada")}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition-colors ${
-              filter === "compensada"
-                ? "bg-gray-800 text-white dark:bg-gray-700"
-                : "bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-900 dark:text-gray-400 dark:hover:bg-gray-800"
-            }`}
+            className={chipClass(filter === "compensada")}
           >
-            <span className="size-1.5 rounded-full bg-blue-400" />
             {t.utility.filterCompensated.replace("{count}", String(counts.compensada))}
           </button>
 
           <button
             type="button"
             onClick={() => handleFilterChange("gd1")}
-            className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
-              filter === "gd1"
-                ? "bg-violet-600 text-white dark:bg-violet-500"
-                : "bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-900 dark:text-gray-400 dark:hover:bg-gray-800"
-            }`}
+            className={chipClass(filter === "gd1")}
           >
             GD I · Art. 26 ({counts.gd1})
           </button>
@@ -173,11 +149,7 @@ export function GdExtractList({ entries }: GdExtractListProps) {
           <button
             type="button"
             onClick={() => handleFilterChange("gd2")}
-            className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
-              filter === "gd2"
-                ? "bg-amber-600 text-white dark:bg-amber-500"
-                : "bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-900 dark:text-gray-400 dark:hover:bg-gray-800"
-            }`}
+            className={chipClass(filter === "gd2")}
           >
             GD II · Lei 14.300 ({counts.gd2})
           </button>
@@ -185,19 +157,19 @@ export function GdExtractList({ entries }: GdExtractListProps) {
 
         {/* Search Input */}
         <div className="relative">
-          <RiSearchLine className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-gray-400" />
+          <RiSearchLine className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[var(--muted-foreground)]" />
           <input
             type="text"
             placeholder={t.utility.searchPlaceholder}
             value={search}
             onChange={(e) => handleSearchChange(e.target.value)}
-            className="w-full rounded-lg border border-gray-200 bg-gray-50/50 py-1.5 pl-8 pr-8 text-xs text-gray-900 placeholder-gray-400 outline-hidden transition-colors focus:border-blue-500 dark:border-gray-800 dark:bg-gray-900/50 dark:text-gray-100 dark:focus:border-blue-400"
+            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] py-2 pl-9 pr-9 text-xs text-[var(--foreground)] placeholder-[var(--muted-foreground)] outline-hidden transition-colors focus:border-[var(--accent)]"
           />
           {search && (
             <button
               type="button"
               onClick={() => handleSearchChange("")}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
             >
               <RiCloseLine className="size-4" />
             </button>
@@ -205,36 +177,39 @@ export function GdExtractList({ entries }: GdExtractListProps) {
         </div>
       </div>
 
-      {/* Internal scroll container */}
+      {/* Scrollable statement list */}
       <div
         ref={scrollContainerRef}
         onScroll={handleScroll}
-        className="max-h-[440px] overflow-y-auto pr-1 divide-y divide-gray-100 dark:divide-gray-900 rounded-lg border border-gray-100 dark:border-gray-900/60 p-2 [scrollbar-width:thin]"
+        className="max-h-[420px] overflow-y-auto pr-1 divide-y divide-[var(--border-subtle)] rounded-xl border border-[var(--border-subtle)] bg-[var(--background)]/40 p-2 [scrollbar-width:thin]"
       >
         {visibleEntries.length === 0 ? (
-          <div className="py-8 text-center text-xs text-gray-400 dark:text-gray-500">
+          <div className="py-8 text-center text-xs text-[var(--muted-foreground)]">
             {t.utility.noEntriesFound}
           </div>
         ) : (
           visibleEntries.map((e, idx) => {
             const isInjecao = e.tipo === "injetada";
             return (
-              <div key={idx} className="flex items-center justify-between gap-3 py-2.5 px-2 hover:bg-gray-50/50 dark:hover:bg-gray-900/30 rounded-md transition-colors">
-                <div className="flex items-center gap-2.5 min-w-0">
+              <div
+                key={idx}
+                className="flex items-center justify-between gap-3 py-3 px-2.5 hover:bg-[var(--surface-subtle)]/70 rounded-lg transition-colors"
+              >
+                <div className="flex items-center gap-3 min-w-0">
                   {isInjecao ? (
-                    <RiArrowUpCircleLine className="size-5 shrink-0 text-emerald-500" />
+                    <RiArrowUpCircleLine className="size-5 shrink-0 text-[var(--accent)]" />
                   ) : (
-                    <RiArrowDownCircleLine className="size-5 shrink-0 text-blue-500 dark:text-blue-400" />
+                    <RiArrowDownCircleLine className="size-5 shrink-0 text-[var(--muted-foreground)]" />
                   )}
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-gray-900 dark:text-gray-100">
+                    <p className="truncate text-sm font-medium text-[var(--foreground)]">
                       {isInjecao ? t.utility.energyInjected : t.utility.energyCompensated}
                     </p>
-                    <p className="flex items-center gap-1.5 text-[11px] text-gray-400 dark:text-gray-500">
-                      {e.mes}
-                      <Badge variant="neutral" className="px-1 py-0 text-[10px]">
+                    <p className="mt-0.5 flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+                      <span>{e.mes}</span>
+                      <span className="rounded-md bg-[var(--surface-subtle)] px-1.5 py-0.5 text-xs">
                         {e.grupo === 2 ? "GD II · Lei 14.300" : "GD I · Art. 26"}
-                      </Badge>
+                      </span>
                     </p>
                   </div>
                 </div>
@@ -243,14 +218,14 @@ export function GdExtractList({ entries }: GdExtractListProps) {
                   <p
                     className={
                       isInjecao
-                        ? "text-sm font-semibold tabular-nums text-emerald-600 dark:text-emerald-400"
-                        : "text-sm font-semibold tabular-nums text-blue-600 dark:text-blue-400"
+                        ? "text-sm font-semibold tabular-nums text-[var(--accent)]"
+                        : "text-sm font-semibold tabular-nums text-[var(--foreground)]"
                     }
                   >
                     {isInjecao ? "+" : ""}
                     {formatNumber(e.kwh, locale)} kWh
                   </p>
-                  <p className="text-[11px] tabular-nums text-gray-400 dark:text-gray-500">
+                  <p className="mt-0.5 text-xs tabular-nums text-[var(--muted-foreground)]">
                     {t.utility.balanceKwh.replace("{balance}", formatNumber(e.saldo, locale))}
                   </p>
                 </div>
@@ -264,19 +239,21 @@ export function GdExtractList({ entries }: GdExtractListProps) {
           <div className="py-3 text-center">
             <button
               type="button"
-              onClick={() => setVisibleCount((prev) => Math.min(prev + PAGE_SIZE, filteredEntries.length))}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300 py-1 px-3 rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 transition-colors"
+              onClick={() =>
+                setVisibleCount((prev) => Math.min(prev + PAGE_SIZE, filteredEntries.length))
+              }
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--accent)]/50"
             >
               {t.utility.loadMoreEntries.replace("{pageSize}", String(PAGE_SIZE))}
             </button>
-            <p className="mt-1 text-[10px] text-gray-400">
+            <p className="mt-1.5 text-xs text-[var(--muted-foreground)]">
               {t.utility.scrollDownToLoad}
             </p>
           </div>
         )}
 
         {visibleCount >= filteredEntries.length && filteredEntries.length > 0 && (
-          <div className="py-2.5 text-center text-[11px] text-gray-400 dark:text-gray-500">
+          <div className="py-2.5 text-center text-xs text-[var(--muted-foreground)]">
             {t.utility.allEntriesLoaded.replace("{total}", String(filteredEntries.length))}
           </div>
         )}

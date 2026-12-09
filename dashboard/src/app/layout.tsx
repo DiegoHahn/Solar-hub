@@ -20,7 +20,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#030712",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f3ec" },
+    { media: "(prefers-color-scheme: dark)", color: "#111113" },
+  ],
   // Lets the layout extend under the notch and the home indicator when installed.
   viewportFit: "cover",
 };
@@ -34,8 +37,8 @@ export default async function RootLayout({
 
   return (
     <html lang={locale} className={GeistSans.variable} suppressHydrationWarning>
-      <body className="antialiased bg-[#030712]">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+      <body className="antialiased bg-[var(--background)] text-[var(--foreground)] transition-colors duration-200">
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <I18nProvider initialLocale={locale}>
             <AppShell isDemo={isDemo}>{children}</AppShell>
           </I18nProvider>

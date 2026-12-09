@@ -39,15 +39,15 @@ describe("WeatherEfficiencySection", () => {
 
     const btn30 = screen.getByRole("button", { name: "30 Dias" });
     fireEvent.click(btn30);
-    expect(btn30).toHaveClass("bg-white");
+    expect(btn30).toHaveClass("bg-[var(--surface)]");
 
     const btn90 = screen.getByRole("button", { name: "90 Dias" });
     fireEvent.click(btn90);
-    expect(btn90).toHaveClass("bg-white");
+    expect(btn90).toHaveClass("bg-[var(--surface)]");
 
     const btn7 = screen.getByRole("button", { name: "7 Dias" });
     fireEvent.click(btn7);
-    expect(btn7).toHaveClass("bg-white");
+    expect(btn7).toHaveClass("bg-[var(--surface)]");
   });
 
   it("renders compact version for overview dashboard", () => {

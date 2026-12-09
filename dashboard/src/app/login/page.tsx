@@ -15,6 +15,7 @@ import {
 } from "@remixicon/react";
 import { useI18n } from "@/i18n";
 import { LanguageToggle } from "@/components/LanguageToggle";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 function LoginForm() {
   const { t } = useI18n();
@@ -86,24 +87,25 @@ function LoginForm() {
   };
 
   return (
-    <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#030712] px-4 py-12">
-      {/* Language Toggle in Top-Right Corner */}
-      <div className="absolute top-4 right-4 z-20">
+    <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[var(--background)] px-4 py-12 text-[var(--foreground)]">
+      {/* Theme & Language Toggles in Top-Right Corner */}
+      <div className="absolute top-4 right-4 z-20 flex items-center gap-2">
+        <ThemeToggle compact />
         <LanguageToggle />
       </div>
 
       <div className="relative w-full max-w-md">
         {/* Main Card */}
-        <div className="rounded-2xl border border-gray-800/80 bg-gray-950/85 p-8 shadow-2xl backdrop-blur-xl">
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] p-8 shadow-[0_4px_24px_rgba(38,32,26,0.06)] dark:shadow-none">
           {/* Logo & Title */}
           <div className="mb-6 text-center">
-            <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl border border-amber-500/30 bg-gradient-to-tr from-amber-500/20 to-amber-400/5 shadow-inner">
+            <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--accent-soft)]">
               <Image src="/logo.png" alt="Solar Hub" width={36} height={36} priority />
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-gray-50">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--foreground)]">
               Solar Hub
             </h1>
-            <p className="mt-1.5 text-xs text-gray-400">
+            <p className="mt-1.5 text-sm text-[var(--muted-foreground)]">
               {t.auth.restrictedAccess}
             </p>
           </div>
@@ -111,10 +113,10 @@ function LoginForm() {
           {/* Feedback Messages */}
           {message && (
             <div
-              className={`mb-5 rounded-lg border p-3 text-xs leading-relaxed ${
+              className={`mb-5 rounded-xl border p-3 text-xs leading-relaxed ${
                 message.type === "error"
-                  ? "border-red-500/30 bg-red-500/10 text-red-300"
-                  : "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                  ? "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300"
+                  : "border-[var(--accent)]/30 bg-[var(--accent-soft)] text-[var(--foreground)]"
               }`}
             >
               {message.text}
@@ -126,10 +128,10 @@ function LoginForm() {
             type="button"
             onClick={handleGoogleLogin}
             disabled={googleLoading || loading}
-            className="flex w-full items-center justify-center gap-3 rounded-lg border border-gray-800 bg-gray-900/60 py-2.5 px-4 text-sm font-medium text-gray-200 transition-all hover:bg-gray-800 hover:text-white active:scale-[0.99] disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] py-2.5 px-4 text-sm font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)]/40 active:scale-[0.99] disabled:opacity-50"
           >
             {googleLoading ? (
-              <div className="size-4 animate-spin rounded-full border-2 border-gray-400 border-t-transparent" />
+              <div className="size-4 animate-spin rounded-full border-2 border-[var(--muted-foreground)] border-t-transparent" />
             ) : (
               <svg className="size-4" viewBox="0 0 24 24">
                 <path
@@ -156,10 +158,12 @@ function LoginForm() {
           {/* Divider */}
           <div className="relative my-5">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-800" />
+              <div className="w-full border-t border-[var(--border-subtle)]" />
             </div>
-            <div className="relative flex justify-center text-[11px]">
-              <span className="bg-gray-950 px-2 text-gray-500">{t.auth.orEmailPassword}</span>
+            <div className="relative flex justify-center text-xs">
+              <span className="bg-[var(--surface)] px-2.5 text-[var(--muted-foreground)]">
+                {t.auth.orEmailPassword}
+              </span>
             </div>
           </div>
 
@@ -168,12 +172,12 @@ function LoginForm() {
             <div>
               <label
                 htmlFor="email"
-                className="block text-xs font-medium text-gray-300"
+                className="block text-xs font-medium text-[var(--foreground)]"
               >
                 {t.auth.emailLabel}
               </label>
               <div className="relative mt-1">
-                <RiMailLine className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-gray-500" />
+                <RiMailLine className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--muted-foreground)]" />
                 <input
                   id="email"
                   type="email"
@@ -182,7 +186,7 @@ function LoginForm() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={t.auth.emailPlaceholder}
-                  className="w-full rounded-lg border border-gray-800 bg-gray-900/80 py-2.5 pl-9 pr-3 text-sm text-gray-100 placeholder-gray-500 transition-colors focus:border-amber-500/60 focus:outline-none focus:ring-1 focus:ring-amber-500/60"
+                  className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] py-2.5 pl-9 pr-3 text-sm text-[var(--foreground)] placeholder-[var(--muted-foreground)] transition-colors focus:border-[var(--accent)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
                 />
               </div>
             </div>
@@ -190,12 +194,12 @@ function LoginForm() {
             <div>
               <label
                 htmlFor="password"
-                className="block text-xs font-medium text-gray-300"
+                className="block text-xs font-medium text-[var(--foreground)]"
               >
                 {t.auth.passwordLabel}
               </label>
               <div className="relative mt-1">
-                <RiLockPasswordLine className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-gray-500" />
+                <RiLockPasswordLine className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--muted-foreground)]" />
                 <input
                   id="password"
                   type={showPassword ? "text" : "password"}
@@ -204,12 +208,12 @@ function LoginForm() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder={t.auth.passwordPlaceholder}
-                  className="w-full rounded-lg border border-gray-800 bg-gray-900/80 py-2.5 pl-9 pr-10 text-sm text-gray-100 placeholder-gray-500 transition-colors focus:border-amber-500/60 focus:outline-none focus:ring-1 focus:ring-amber-500/60"
+                  className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] py-2.5 pl-9 pr-10 text-sm text-[var(--foreground)] placeholder-[var(--muted-foreground)] transition-colors focus:border-[var(--accent)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                 >
                   {showPassword ? (
                     <RiEyeOffLine className="size-4" />
@@ -223,10 +227,10 @@ function LoginForm() {
             <button
               type="submit"
               disabled={loading || googleLoading}
-              className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-amber-500 py-2.5 text-sm font-semibold text-gray-950 transition-all hover:bg-amber-400 active:scale-[0.99] disabled:opacity-50"
+              className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] py-2.5 text-sm font-semibold text-white dark:text-[#111113] transition-opacity hover:opacity-90 active:scale-[0.99] disabled:opacity-50"
             >
               {loading ? (
-                <div className="size-4 animate-spin rounded-full border-2 border-gray-950 border-t-transparent" />
+                <div className="size-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
               ) : (
                 <>
                   <span>{t.auth.signInButton}</span>
@@ -238,8 +242,8 @@ function LoginForm() {
         </div>
 
         {/* Security Footer */}
-        <div className="mt-4 flex items-center justify-center gap-1.5 text-center text-[11px] text-gray-600">
-          <RiShieldCheckLine className="size-3.5 text-gray-500" />
+        <div className="mt-4 flex items-center justify-center gap-1.5 text-center text-xs text-[var(--muted-foreground)]">
+          <RiShieldCheckLine className="size-3.5" />
           <span>{t.auth.encryptedAuth}</span>
         </div>
       </div>
@@ -249,7 +253,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#030712]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[var(--background)]" />}>
       <LoginForm />
     </Suspense>
   );

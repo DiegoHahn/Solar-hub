@@ -73,11 +73,11 @@ export function WeatherEfficiencySection({
       {/* Section Header */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <h2 className="text-sm font-bold text-gray-900 sm:text-base dark:text-gray-100">
+          <h2 className="text-base font-semibold text-[var(--foreground)]">
             {compact ? t.combined.sunVsGeneration7d : t.combined.weatherVsEfficiencyTitle}
           </h2>
           {!compact && (
-            <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+            <span className="rounded-full bg-[var(--surface-subtle)] px-2.5 py-0.5 text-xs font-medium text-[var(--muted-foreground)]">
               Open-Meteo
             </span>
           )}

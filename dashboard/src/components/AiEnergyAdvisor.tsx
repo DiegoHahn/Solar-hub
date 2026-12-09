@@ -112,7 +112,12 @@ export function AiEnergyAdvisor() {
   const activePeriodData = data ? (period === "daily" ? data.daily : data.monthly) : null;
 
   const modelLabel = data?.modelUsed
-    ? data.modelUsed.replace(/^gemini-/, "Gemini ").replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
+    ? data.modelUsed
+        .replace(/^gemini-/, "Gemini ")
+        .replace(/-/g, " ")
+        .split(" ")
+        .map((word) => (word ? word[0].toUpperCase() + word.slice(1) : ""))
+        .join(" ")
     : "Gemini";
 
   const quotaBadgeText =
@@ -138,81 +143,58 @@ export function AiEnergyAdvisor() {
     }
   };
 
-  const getIconColorClasses = (iconName: string) => {
-    switch (iconName) {
-      case "flashlight":
-        return "bg-amber-500/10 text-amber-500";
-      case "temp":
-        return "bg-blue-500/10 text-blue-500";
-      case "compass":
-        return "bg-purple-500/10 text-purple-500";
-      case "shield":
-        return "bg-emerald-500/10 text-emerald-500";
-      case "dollar":
-        return "bg-emerald-500/10 text-emerald-500";
-      case "tools":
-      default:
-        return "bg-cyan-500/10 text-cyan-500";
-    }
-  };
-
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-purple-500/20 bg-gradient-to-b from-purple-950/20 via-gray-950 to-gray-950 p-4 sm:p-5 shadow-lg dark:border-purple-500/30">
-      {/* Soft ambient lighting */}
-      <div className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-purple-600/10 blur-3xl" />
-
+    <div className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] p-5 sm:p-6 shadow-[0_2px_12px_rgba(38,32,26,0.04)] dark:shadow-none">
       {/* Top Header: Icon, Title, and Controls */}
-      <div className="relative flex flex-wrap items-center justify-between gap-3 border-b border-purple-500/15 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3.5">
         <div className="flex items-center gap-2.5">
-          <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-purple-500 to-indigo-600 text-white shadow-md shadow-purple-500/25">
+          <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
             <RiSparklingFill className="size-4" aria-hidden="true" />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-sm font-bold text-gray-900 sm:text-base dark:text-gray-100">
-                {t.aiAdvisor.title}
-              </h2>
-              <span
-                title={
-                  data?.switchedDueToQuota
-                    ? t.aiAdvisor.primaryQuotaTooltip
-                    : t.aiAdvisor.configuredModelTooltip
-                }
-                className="rounded bg-purple-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-purple-600 dark:text-purple-400"
-              >
-                {quotaBadgeText}
-              </span>
-            </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="text-base font-semibold text-[var(--foreground)]">
+              {t.aiAdvisor.title}
+            </h2>
+            <span
+              title={
+                data?.switchedDueToQuota
+                  ? t.aiAdvisor.primaryQuotaTooltip
+                  : t.aiAdvisor.configuredModelTooltip
+              }
+              className="rounded-full bg-[var(--surface-subtle)] px-2 py-0.5 text-xs font-medium text-[var(--muted-foreground)]"
+            >
+              {quotaBadgeText}
+            </span>
           </div>
         </div>
 
         {/* Controls: Toggle Daily / Monthly + Regenerate button */}
         <div className="flex items-center gap-2">
-          <div className="inline-flex rounded-lg bg-gray-100 p-0.5 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 text-xs">
+          <div className="inline-flex rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-0.5 text-xs">
             <button
               type="button"
               onClick={() => setPeriod("daily")}
               className={cx(
-                "inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-semibold transition-all",
+                "inline-flex items-center gap-1 rounded-lg px-2.5 py-1 font-medium transition-all",
                 period === "daily"
-                  ? "bg-white text-gray-900 shadow-sm dark:bg-purple-600 dark:text-white"
-                  : "text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200"
+                  ? "bg-[var(--surface)] text-[var(--foreground)] font-semibold shadow-2xs"
+                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               )}
             >
-              <RiSunLine className="size-3" aria-hidden="true" />
+              <RiSunLine className="size-3.5" aria-hidden="true" />
               {t.aiAdvisor.daily}
             </button>
             <button
               type="button"
               onClick={() => setPeriod("monthly")}
               className={cx(
-                "inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-semibold transition-all",
+                "inline-flex items-center gap-1 rounded-lg px-2.5 py-1 font-medium transition-all",
                 period === "monthly"
-                  ? "bg-white text-gray-900 shadow-sm dark:bg-purple-600 dark:text-white"
-                  : "text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200"
+                  ? "bg-[var(--surface)] text-[var(--foreground)] font-semibold shadow-2xs"
+                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               )}
             >
-              <RiCalendarLine className="size-3" aria-hidden="true" />
+              <RiCalendarLine className="size-3.5" aria-hidden="true" />
               {t.aiAdvisor.monthly}
             </button>
           </div>
@@ -223,10 +205,10 @@ export function AiEnergyAdvisor() {
             disabled={!mounted ? false : isLoading || Boolean(data?.isDemo)}
             title={data?.isDemo ? t.aiAdvisor.demoNotice : undefined}
             suppressHydrationWarning
-            className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-700 transition hover:bg-gray-50 active:scale-95 disabled:opacity-60 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--foreground)] transition hover:border-[var(--accent)]/50 active:scale-95 disabled:opacity-60"
           >
             <RiRefreshLine
-              className={cx("size-3", isLoading && "animate-spin text-purple-500")}
+              className={cx("size-3.5", isLoading && "animate-spin text-[var(--accent)]")}
               aria-hidden="true"
             />
             {isLoading ? t.aiAdvisor.consulting : t.aiAdvisor.recalculate}
@@ -235,63 +217,58 @@ export function AiEnergyAdvisor() {
       </div>
 
       {data?.warning && (
-        <div className="mt-2 text-[11px] text-amber-500/90 dark:text-amber-400/90">{data.warning}</div>
+        <div className="mt-2.5 text-xs text-[var(--accent)]">{data.warning}</div>
       )}
       {error && activePeriodData && (
-        <div className="mt-2 text-[11px] text-rose-500" role="alert">
+        <div className="mt-2.5 text-xs text-rose-600 dark:text-rose-400" role="alert">
           {error}{retryable ? `. ${t.aiAdvisor.retryHint}` : ""}
         </div>
       )}
 
       {/* AI Executive Summary */}
-      <div className="relative mt-3.5 rounded-xl border border-purple-500/15 bg-purple-950/15 p-3.5 dark:border-purple-500/25 dark:bg-purple-950/25 min-h-[72px] flex items-center">
+      <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-4 min-h-[72px] flex items-center">
         {isLoading && !activePeriodData ? (
           <div className="w-full space-y-2 py-1">
-            <div className="h-3 w-4/5 animate-pulse rounded bg-purple-500/20" />
-            <div className="h-3 w-full animate-pulse rounded bg-purple-500/15" />
-            <div className="h-3 w-2/3 animate-pulse rounded bg-purple-500/10" />
+            <div className="h-3 w-4/5 animate-pulse rounded bg-[var(--border-subtle)]" />
+            <div className="h-3 w-full animate-pulse rounded bg-[var(--border-subtle)]" />
+            <div className="h-3 w-2/3 animate-pulse rounded bg-[var(--border-subtle)]" />
           </div>
         ) : error && !activePeriodData ? (
-          <p className="text-xs text-rose-500">
+          <p className="text-xs text-rose-600 dark:text-rose-400">
             {error}{retryable ? `. ${t.aiAdvisor.retryHint}` : ""}
           </p>
         ) : activePeriodData ? (
-          <p className="text-xs sm:text-sm leading-relaxed text-gray-800 dark:text-gray-200">
+          <p className="text-sm leading-relaxed text-[var(--foreground)]">
             {activePeriodData.summary}
           </p>
         ) : (
           <div className="w-full space-y-2 py-1">
-            <div className="h-3 w-4/5 animate-pulse rounded bg-purple-500/20" />
-            <div className="h-3 w-full animate-pulse rounded bg-purple-500/15" />
+            <div className="h-3 w-4/5 animate-pulse rounded bg-[var(--border-subtle)]" />
+            <div className="h-3 w-full animate-pulse rounded bg-[var(--border-subtle)]" />
           </div>
         )}
       </div>
 
       {/* Recommendations Cards */}
-      <div className="relative mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+      <div className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-3">
         {isLoading && !activePeriodData ? (
           <>
-            <div className="h-20 animate-pulse rounded-lg border border-gray-800 bg-gray-900/40" />
-            <div className="h-20 animate-pulse rounded-lg border border-gray-800 bg-gray-900/40" />
-            <div className="h-20 animate-pulse rounded-lg border border-gray-800 bg-gray-900/40" />
+            <div className="h-20 animate-pulse rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)]" />
+            <div className="h-20 animate-pulse rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)]" />
+            <div className="h-20 animate-pulse rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)]" />
           </>
         ) : activePeriodData && activePeriodData.recommendations?.length > 0 ? (
           activePeriodData.recommendations.map((rec, idx) => (
             <div
               key={idx}
-              className="flex items-start gap-2 rounded-lg border border-gray-200/80 bg-white/60 p-2.5 text-xs dark:border-gray-800 dark:bg-gray-900/50"
+              className="flex items-start gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)]/60 p-3 text-xs"
             >
-              <div
-                className={cx(
-                  "flex size-5 shrink-0 items-center justify-center rounded mt-0.5",
-                  getIconColorClasses(rec.icon)
-                )}
-              >
+              <div className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)] mt-0.5">
                 {renderIcon(rec.icon)}
               </div>
               <div className="min-w-0">
-                <strong className="block text-gray-900 dark:text-gray-100">{rec.title}</strong>
-                <span className="text-[11px] text-gray-500 dark:text-gray-400">
+                <strong className="block font-semibold text-[var(--foreground)]">{rec.title}</strong>
+                <span className="mt-0.5 block leading-snug text-[var(--muted-foreground)]">
                   {rec.description}
                 </span>
               </div>

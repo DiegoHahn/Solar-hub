@@ -35,17 +35,18 @@ describe("EnergyBalanceChart", () => {
 
     const netTab = screen.getByRole("button", { name: ptBR.utility.netTab });
     fireEvent.click(netTab);
-    expect(netTab).toHaveClass("bg-white");
+    expect(netTab).toHaveClass("bg-[var(--surface)]");
 
     const comparisonTab = screen.getByRole("button", { name: ptBR.utility.injectionVsGrid });
     fireEvent.click(comparisonTab);
-    expect(comparisonTab).toHaveClass("bg-white");
+    expect(comparisonTab).toHaveClass("bg-[var(--surface)]");
   });
 
-  it("displays provided currentBalanceKwh in header and footer with priority", () => {
+  it("displays consolidated 12-month totals without repeating Hero balance", () => {
     render(<EnergyBalanceChart data={balance} currentBalanceKwh={9900} />);
-    expect(screen.getByText("9.900")).toBeInTheDocument();
-    expect(screen.getByText("Saldo atual: 9.900 kWh")).toBeInTheDocument();
+    expect(screen.getByText(ptBR.utility.totalInjected12m)).toBeInTheDocument();
+    expect(screen.getByText(ptBR.utility.gridConsumption12m)).toBeInTheDocument();
+    expect(screen.getByText(ptBR.utility.netSurplus)).toBeInTheDocument();
   });
 
   it("removes trailing unbilled zeroed month from end of data array", () => {
@@ -55,8 +56,9 @@ describe("EnergyBalanceChart", () => {
       { mes: "10/2026", injetado_kwh: 0, compensado_kwh: 0, liquido_kwh: 0, saldo_kwh: 0 },
     ];
     render(<EnergyBalanceChart data={dataWithTrailingZero} />);
-    // The last displayed balance must be 09/2026 (9,900) and not 0
-    expect(screen.getByText("9.900")).toBeInTheDocument();
-    expect(screen.getByText("Saldo atual: 9.900 kWh")).toBeInTheDocument();
+    // Last month summary must reflect 09/2026 (+900 kWh), not the trailing zeroed 10/2026
+    expect(screen.getByText("Último mês (09/2026):")).toBeInTheDocument();
+    expect(screen.getByText("+900 kWh líquido")).toBeInTheDocument();
+    expect(screen.queryByText(/10\/2026/)).not.toBeInTheDocument();
   });
 });
