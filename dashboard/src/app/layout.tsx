@@ -23,8 +23,6 @@ export const viewport: Viewport = {
   // One tag with no media query: the theme is picked in the app, not by the OS, so
   // ThemeToggle rewrites this tag. Media-scoped tags would win over it and follow the OS.
   themeColor: "#f7f3ec",
-  // Lets the layout extend under the notch and the home indicator when installed.
-  viewportFit: "cover",
 };
 
 export default async function RootLayout({
