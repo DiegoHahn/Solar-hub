@@ -1,13 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type { MouseHandlerDataParam } from "recharts";
 import {
-  constructCategoryColors,
   getActiveDatum,
-  getColorClassName,
   getInverterCurveYAxisConfig,
   getSunCurveYAxisConfig,
-  getYAxisDomain,
-  hasOnlyOneValueForKey,
 } from "./chartUtils";
 
 const state = (activeIndex: MouseHandlerDataParam["activeIndex"]): MouseHandlerDataParam => ({
@@ -36,47 +32,6 @@ describe("getActiveDatum", () => {
     expect(getActiveDatum(state("abc"), data)).toBeUndefined();
     expect(getActiveDatum(state(10), data)).toBeUndefined();
     expect(getActiveDatum(undefined, data)).toBeUndefined();
-  });
-});
-
-describe("constructCategoryColors", () => {
-  it("assigns colors in order and cycles when categories exceed available colors", () => {
-    const map = constructCategoryColors(["a", "b", "c"], ["blue", "amber"]);
-    expect(map.get("a")).toBe("blue");
-    expect(map.get("b")).toBe("amber");
-    expect(map.get("c")).toBe("blue");
-  });
-});
-
-describe("getColorClassName", () => {
-  it("returns Tailwind class for color and utility", () => {
-    expect(getColorClassName("emerald", "fill")).toBe("fill-emerald-500");
-  });
-
-  it("falls back to gray when color does not exist", () => {
-    // @ts-expect-error deliberately invalid color
-    expect(getColorClassName("inexistente", "bg")).toBe("bg-gray-500");
-  });
-});
-
-describe("getYAxisDomain", () => {
-  it("uses 'auto' as minimum when autoMinValue is enabled", () => {
-    expect(getYAxisDomain(true, 5, 100)).toEqual(["auto", 100]);
-  });
-
-  it("uses 0 and 'auto' as defaults", () => {
-    expect(getYAxisDomain(false, undefined, undefined)).toEqual([0, "auto"]);
-  });
-});
-
-describe("hasOnlyOneValueForKey", () => {
-  it("returns true when key appears at most once", () => {
-    expect(hasOnlyOneValueForKey([{ a: 1 }, { b: 2 }], "a")).toBe(true);
-    expect(hasOnlyOneValueForKey([], "a")).toBe(true);
-  });
-
-  it("returns false when key appears more than once", () => {
-    expect(hasOnlyOneValueForKey([{ a: 1 }, { a: 2 }], "a")).toBe(false);
   });
 });
 

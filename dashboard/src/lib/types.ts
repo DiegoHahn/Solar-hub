@@ -179,5 +179,3 @@ export type DailyWeatherRow = Omit<
   source: "forecast" | "archive";
   updated_at?: string;
 };
-
-export type AiAdvisorDailyRow = Database["public"]["Tables"]["ai_advisor_daily"]["Row"];
