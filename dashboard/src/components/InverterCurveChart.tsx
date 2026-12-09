@@ -160,24 +160,24 @@ export function InverterCurveChart({ data }: { data: SunCurvePoint[] }) {
           </div>
 
           <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[var(--border-subtle)] text-xs">
-            <div>
-              <span className="text-[var(--chart-solar)] font-medium">Solis 6kW:</span>{" "}
-              <strong className="text-sm font-bold tabular-nums text-[var(--foreground)]">
-                {displayPoint.solis_kw?.toFixed(1) ?? "0"} kW
-              </strong>
-            </div>
-            <div>
-              <span className="text-[var(--chart-sky)] font-medium">GoodWe 1:</span>{" "}
-              <strong className="text-sm font-bold tabular-nums text-[var(--foreground)]">
-                {displayPoint.goodwe1_kw?.toFixed(1) ?? "0"} kW
-              </strong>
-            </div>
-            <div>
-              <span className="text-[var(--chart-stone)] font-medium">GoodWe 2:</span>{" "}
-              <strong className="text-sm font-bold tabular-nums text-[var(--foreground)]">
-                {displayPoint.goodwe2_kw?.toFixed(1) ?? "0"} kW
-              </strong>
-            </div>
+            {/* The series color goes on a dot; the label stays in a text color that passes contrast */}
+            {(
+              [
+                ["Solis 6kW", "var(--chart-solar)", displayPoint.solis_kw],
+                ["GoodWe 1", "var(--chart-sky)", displayPoint.goodwe1_kw],
+                ["GoodWe 2", "var(--chart-stone)", displayPoint.goodwe2_kw],
+              ] as const
+            ).map(([label, color, kw]) => (
+              <div key={label}>
+                <span className="inline-flex items-center gap-1 font-medium text-[var(--muted-foreground)]">
+                  <span className="size-2 rounded-full" style={{ backgroundColor: color }} aria-hidden="true" />
+                  {label}:
+                </span>{" "}
+                <strong className="text-sm font-bold tabular-nums text-[var(--foreground)]">
+                  {kw?.toFixed(1) ?? "0"} kW
+                </strong>
+              </div>
+            ))}
           </div>
         </div>
       </div>

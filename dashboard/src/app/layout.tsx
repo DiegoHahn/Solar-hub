@@ -20,10 +20,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f3ec" },
-    { media: "(prefers-color-scheme: dark)", color: "#111113" },
-  ],
+  // One tag with no media query: the theme is picked in the app, not by the OS, so
+  // ThemeToggle rewrites this tag. Media-scoped tags would win over it and follow the OS.
+  themeColor: "#f7f3ec",
   // Lets the layout extend under the notch and the home indicator when installed.
   viewportFit: "cover",
 };

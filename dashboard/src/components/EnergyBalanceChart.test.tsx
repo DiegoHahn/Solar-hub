@@ -43,7 +43,7 @@ describe("EnergyBalanceChart", () => {
   });
 
   it("displays consolidated 12-month totals without repeating Hero balance", () => {
-    render(<EnergyBalanceChart data={balance} currentBalanceKwh={9900} />);
+    render(<EnergyBalanceChart data={balance} />);
     expect(screen.getByText(ptBR.utility.totalInjected12m)).toBeInTheDocument();
     expect(screen.getByText(ptBR.utility.gridConsumption12m)).toBeInTheDocument();
     expect(screen.getByText(ptBR.utility.netSurplus)).toBeInTheDocument();

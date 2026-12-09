@@ -170,7 +170,7 @@ export default async function CooperativaPage() {
 
       {/* ENERGY BALANCE CHART */}
       {uc.balanco_energetico && (
-        <EnergyBalanceChart data={uc.balanco_energetico} currentBalanceKwh={balanceKwh} />
+        <EnergyBalanceChart data={uc.balanco_energetico} />
       )}
 
       {/* DISTRIBUTED GENERATION STATEMENT */}

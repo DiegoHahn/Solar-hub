@@ -20,7 +20,6 @@ import { useI18n, formatNumber, type Locale } from "@/i18n";
 
 interface EnergyBalanceChartProps {
   data: BalancoEnergeticoMes[];
-  currentBalanceKwh?: number;
 }
 
 interface CustomTooltipProps {

@@ -102,10 +102,6 @@ export interface Translations {
     inReserveSimple: string;
     lastBill: string;
     nextReading: string;
-    equipmentSummary: string;
-    peakTodayShort: string;
-    viewTechnicalDetails: string;
-    viewUtilityBill: string;
     productionToday: string;
   };
   inverters: {

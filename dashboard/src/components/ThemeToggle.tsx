@@ -20,7 +20,8 @@ export function ThemeToggle({
 
   const isDark = mounted ? resolvedTheme === "dark" : false;
 
-  // Keep mobile browser status bar color in sync with the in-app theme toggle
+  // Keep mobile browser status bar color in sync with the in-app theme toggle.
+  // Rewrites the single theme-color tag rendered by the root layout's viewport export.
   useEffect(() => {
     if (!mounted) return;
     const color = isDark ? "#111113" : "#f7f3ec";

@@ -97,8 +97,8 @@
   --status-warn: #b86214;
   --status-danger: #b83b35;
   --chart-solar: #b86214;
-  --chart-sky: #4f6d8a;
-  --chart-stone: #557559;
+  --chart-sky: #2c4f78;
+  --chart-stone: #4f9460;
 }
 
 .dark {
@@ -114,8 +114,8 @@
   --status-warn: #f59e0b;
   --status-danger: #e06c65;
   --chart-solar: #f59e0b;
-  --chart-sky: #7da7cc;
-  --chart-stone: #82b088;
+  --chart-sky: #6ea0d0;
+  --chart-stone: #9fd0a6;
 }
 
 body {
