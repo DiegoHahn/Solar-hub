@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/DiegoHahn/Solar-hub/compare/v1.6.3...v1.7.0) (2026-12-09)
+
+
+### Features
+
+* **dashboard:** add system health card, compact mobile header, and i… ([#85](https://github.com/DiegoHahn/Solar-hub/issues/85)) ([0fce00a](https://github.com/DiegoHahn/Solar-hub/commit/0fce00a3f87900f504c84d27de1a546ed056786e))
+
 ## [1.6.3](https://github.com/DiegoHahn/Solar-hub/compare/v1.6.2...v1.6.3) (2026-12-01)
 
 
