@@ -72,16 +72,9 @@ export function WeatherEfficiencySection({
     <Card className={cx("p-4 sm:p-5", !compact && "sm:p-6")}>
       {/* Section Header */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <h2 className="text-base font-semibold text-[var(--foreground)]">
-            {compact ? t.combined.sunVsGeneration7d : t.combined.weatherVsEfficiencyTitle}
-          </h2>
-          {!compact && (
-            <span className="rounded-full bg-[var(--surface-subtle)] px-2.5 py-0.5 text-xs font-medium text-[var(--muted-foreground)]">
-              Open-Meteo
-            </span>
-          )}
-        </div>
+        <h2 className="text-base font-semibold text-[var(--foreground)]">
+          {compact ? t.combined.sunVsGeneration7d : t.combined.weatherVsEfficiencyTitle}
+        </h2>
 
         {!compact && <RangeSelector range={range} onChange={setRange} />}
       </div>

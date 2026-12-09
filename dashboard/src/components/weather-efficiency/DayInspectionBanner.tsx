@@ -26,18 +26,18 @@ export function DayInspectionBanner({ point, showReset, onReset }: DayInspection
 
   return (
     <div className="mt-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)]/70 p-3">
-      <div className="flex items-center justify-between gap-3">
-        {/* Left: Weather of the day */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        {/* Left / Top: Weather of the day (full width on mobile so condition and temp never crush) */}
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)]">
+          <div className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)]">
             {renderWeatherIcon(point.icon, "size-4")}
           </div>
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-xs sm:text-sm font-semibold text-[var(--foreground)]">
+              <span className="text-sm font-semibold text-[var(--foreground)]">
                 {dayOfWeek}, {formattedDate}
               </span>
-              <span className="rounded-md bg-[var(--surface)] border border-[var(--border-subtle)] px-1.5 py-0.5 text-xs font-medium text-[var(--muted-foreground)] truncate max-w-[130px] sm:max-w-none">
+              <span className="rounded-md bg-[var(--surface)] border border-[var(--border-subtle)] px-1.5 py-0.5 text-xs font-medium text-[var(--muted-foreground)]">
                 {t.weather[point.conditionKey]}
               </span>
               {showReset && (
@@ -51,22 +51,17 @@ export function DayInspectionBanner({ point, showReset, onReset }: DayInspection
                 </button>
               )}
             </div>
-            <p className="mt-0.5 text-xs text-[var(--muted-foreground)] truncate">
+            <p className="mt-0.5 text-xs text-[var(--muted-foreground)]">
               {point.tempMin}°C ~ {point.tempMax}°C
               {point.precipitationMm > 0 ? ` · ${point.precipitationMm} mm` : ""}
             </p>
           </div>
         </div>
 
-        {/* Right: Key metrics */}
-        <div className="flex items-center gap-3 sm:gap-5 shrink-0 text-right">
+        {/* Right / Bottom: Key metrics (3 clean columns on mobile, inline on desktop) */}
+        <div className="grid grid-cols-3 gap-2 border-t border-[var(--border-subtle)] pt-2.5 sm:flex sm:items-center sm:gap-5 sm:border-t-0 sm:pt-0 sm:shrink-0 sm:text-right">
           <div>
-            <div className="flex items-center justify-end gap-1">
-              <span className="block text-xs text-[var(--muted-foreground)]">{t.combined.generationLabel}</span>
-              <span className="rounded bg-[var(--surface)] border border-[var(--border-subtle)] px-1.5 py-0.2 text-[10px] font-medium text-[var(--muted-foreground)]">
-                {point.isReal ? t.combined.realBadge : t.combined.estBadge}
-              </span>
-            </div>
+            <span className="block text-xs text-[var(--muted-foreground)]">{t.combined.generationLabel}</span>
             <strong className="text-sm sm:text-base font-bold text-[var(--chart-solar)] tabular-nums">
               {formatNumber(point.estimatedKwh, locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}{" "}
               <span className="text-xs font-normal text-[var(--muted-foreground)]">kWh</span>
@@ -79,7 +74,7 @@ export function DayInspectionBanner({ point, showReset, onReset }: DayInspection
               <span className="text-xs font-normal text-[var(--muted-foreground)]">h</span>
             </strong>
           </div>
-          <div>
+          <div className="text-right">
             <span className="block text-xs text-[var(--muted-foreground)]">{t.combined.efficiencyLabel}</span>
             <strong className="text-sm sm:text-base font-bold text-[var(--foreground)] tabular-nums">
               {efficiency !== null ? `${efficiency}%` : "—"}
