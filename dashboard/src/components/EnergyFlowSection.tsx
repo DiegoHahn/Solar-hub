@@ -239,7 +239,9 @@ export function EnergyFlowSection({
               <strong className="tabular-nums text-[var(--foreground)] whitespace-nowrap">
                 {gd?.ProximoSaldoVencer
                   ? formatPortalDate(gd.ProximoSaldoVencer, locale)
-                  : t.utility.nextCycle}
+                  : (creditBalanceKwh ?? 0) > 0
+                    ? t.utility.nextCycle
+                    : "—"}
               </strong>
             </div>
           </div>

@@ -108,15 +108,18 @@ export default async function CooperativaPage() {
             )}
           </div>
 
-          <div className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-soft)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent)]">
-            <RiCalendarEventLine className="size-4 shrink-0" aria-hidden="true" />
-            {t.utility.partialExpiry.replace(
-              "{date}",
-              gd?.ProximoSaldoVencer
-                ? formatPortalDate(gd.ProximoSaldoVencer, locale)
-                : t.utility.nextCycle,
-            )}
-          </div>
+          {/* No expiry to show once the credits run out */}
+          {(gd?.ProximoSaldoVencer || (balanceKwh ?? 0) > 0) && (
+            <div className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-soft)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent)]">
+              <RiCalendarEventLine className="size-4 shrink-0" aria-hidden="true" />
+              {t.utility.partialExpiry.replace(
+                "{date}",
+                gd?.ProximoSaldoVencer
+                  ? formatPortalDate(gd.ProximoSaldoVencer, locale)
+                  : t.utility.nextCycle,
+              )}
+            </div>
+          )}
         </div>
       </Card>
 
