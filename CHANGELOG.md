@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.7.1](https://github.com/DiegoHahn/Solar-hub/compare/v1.7.0...v1.7.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **dashboard:** demo stale alert, mobile home height and empty credit expiry date ([#89](https://github.com/DiegoHahn/Solar-hub/issues/89)) ([b2b7262](https://github.com/DiegoHahn/Solar-hub/commit/b2b7262879345a2566ab9a2440de4804e0121fc2))
+* **dashboard:** drop viewportFit cover for iOS header and fix mobile … ([#87](https://github.com/DiegoHahn/Solar-hub/issues/87)) ([4e2c9f5](https://github.com/DiegoHahn/Solar-hub/commit/4e2c9f5b961f04ea944e1786fe84be6fdac0b51a))
+
 ## [1.7.0](https://github.com/DiegoHahn/Solar-hub/compare/v1.6.3...v1.7.0) (2026-12-09)
 
 
