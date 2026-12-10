@@ -57,7 +57,7 @@ export default async function Home() {
     totalInvertersCount > 0 && onlineInvertersCount >= totalInvertersCount;
 
   const telemetryAgeMin = telemetry ? minutesSince(telemetry.recorded_at) : null;
-  const isStale = telemetryAgeMin !== null && telemetryAgeMin > STALE_THRESHOLD_MIN;
+  const isStale = !ds.isDemo && telemetryAgeMin !== null && telemetryAgeMin > STALE_THRESHOLD_MIN;
 
   const updatedTime = telemetry
     ? new Date(telemetry.recorded_at).toLocaleTimeString(locale === "pt-BR" ? "pt-BR" : "en-US", {
