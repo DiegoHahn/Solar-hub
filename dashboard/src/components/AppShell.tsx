@@ -19,12 +19,13 @@ export function AppShell({
   }
 
   return (
-    <>
+    // Column as tall as the viewport, so a page can stretch its content down to the bottom nav
+    <div className="flex min-h-dvh flex-col">
       <Nav isDemo={isDemo} />
-      <div className="pb-16 md:pb-0 md:pl-56">
+      <div className="flex flex-1 flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0 md:pl-56">
         {isDemo && <DemoBanner />}
         {children}
       </div>
-    </>
+    </div>
   );
 }

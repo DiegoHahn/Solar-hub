@@ -54,6 +54,25 @@ describe("normalizeUnidadeConsumidora", () => {
     expect(normalized.geracao_distribuida?.ValorProximoSaldoVencer).toBe(4321);
   });
 
+  it("drops the portal's empty expiry date (01/01/0001) when there is no balance", () => {
+    const normalized = normalizeUnidadeConsumidora({
+      codigo_uc: "UC-101",
+      geracao_distribuida: { ValorProximoSaldoVencer: 0, ProximoSaldoVencer: "01/01/0001 00:00:00", PotenciaInstalada: 16 },
+    } as UnidadeConsumidora);
+
+    expect(normalized.geracao_distribuida?.ValorProximoSaldoVencer).toBe(0);
+    expect(normalized.geracao_distribuida?.ProximoSaldoVencer).toBeUndefined();
+  });
+
+  it("keeps a real expiry date without the time part", () => {
+    const normalized = normalizeUnidadeConsumidora({
+      codigo_uc: "UC-101",
+      geracao_distribuida: { ValorProximoSaldoVencer: 500, ProximoSaldoVencer: "01/09/2031 00:00:00", PotenciaInstalada: 16 },
+    } as UnidadeConsumidora);
+
+    expect(normalized.geracao_distribuida?.ProximoSaldoVencer).toBe("01/09/2031");
+  });
+
   it("keeps a zero balance reported by the portal", () => {
     const normalized = normalizeUnidadeConsumidora({
       codigo_uc: "UC-101",

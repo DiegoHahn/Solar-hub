@@ -46,5 +46,7 @@ export default defineConfig({
     url: "http://localhost:3100/login",
     reuseExistingServer: !process.env.CI,
     timeout: 60 * 1000,
+    // Pins the demo clock in the past so its telemetry is always hours old: the demo must still hide the stale-telemetry alert
+    env: { DEMO_NOW: "2026-01-15T13:30:00-03:00" },
   },
 });

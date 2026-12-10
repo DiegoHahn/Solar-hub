@@ -57,7 +57,7 @@ export default async function Home() {
     totalInvertersCount > 0 && onlineInvertersCount >= totalInvertersCount;
 
   const telemetryAgeMin = telemetry ? minutesSince(telemetry.recorded_at) : null;
-  const isStale = telemetryAgeMin !== null && telemetryAgeMin > STALE_THRESHOLD_MIN;
+  const isStale = !ds.isDemo && telemetryAgeMin !== null && telemetryAgeMin > STALE_THRESHOLD_MIN;
 
   const updatedTime = telemetry
     ? new Date(telemetry.recorded_at).toLocaleTimeString(locale === "pt-BR" ? "pt-BR" : "en-US", {
@@ -79,7 +79,7 @@ export default async function Home() {
   const utilityName = utilityData?.distribuidora ?? "Cooperaliança";
 
   return (
-    <main className="mx-auto max-w-3xl space-y-4 md:space-y-5 px-4 py-4 md:py-10">
+    <main className="mx-auto w-full max-w-3xl max-md:flex max-md:flex-1 max-md:flex-col space-y-4 md:space-y-5 px-4 py-4 md:py-10">
       {/* Desktop Header: Title + utility/update time + neutral status pill */}
       <header className="hidden md:flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -139,7 +139,8 @@ export default async function Home() {
       ) : (
         <>
           {/* HERO CARD: kWh Generated Today + Live Power Pill + Quiet Solar Curve */}
-          <Card className="p-4 sm:p-6 space-y-4 sm:space-y-5">
+          {/* On phones the hero grows to fill the screen height left above the bottom nav */}
+          <Card className="p-4 sm:p-6 space-y-4 sm:space-y-5 max-md:flex max-md:flex-1 max-md:flex-col">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className="text-xs sm:text-sm font-medium text-[var(--muted-foreground)]">

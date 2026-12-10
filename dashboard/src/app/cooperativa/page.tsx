@@ -31,7 +31,7 @@ export default async function CooperativaPage() {
 
   if (!utilityData || !uc) {
     return (
-      <main className="mx-auto max-w-3xl space-y-5 px-4 py-6 md:py-10">
+      <main className="mx-auto w-full max-w-3xl space-y-5 px-4 py-6 md:py-10">
         <h1 className="text-2xl font-bold tracking-tight text-[var(--foreground)]">
           {t.nav.utility}
         </h1>
@@ -52,7 +52,7 @@ export default async function CooperativaPage() {
     balanceKwh !== undefined && tariffPerKwh !== null ? balanceKwh * tariffPerKwh : null;
 
   return (
-    <main className="mx-auto max-w-3xl space-y-5 px-4 py-6 md:py-10">
+    <main className="mx-auto w-full max-w-3xl space-y-5 px-4 py-6 md:py-10">
       {/* Header */}
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -108,15 +108,18 @@ export default async function CooperativaPage() {
             )}
           </div>
 
-          <div className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-soft)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent)]">
-            <RiCalendarEventLine className="size-4 shrink-0" aria-hidden="true" />
-            {t.utility.partialExpiry.replace(
-              "{date}",
-              gd?.ProximoSaldoVencer
-                ? formatPortalDate(gd.ProximoSaldoVencer, locale)
-                : t.utility.nextCycle,
-            )}
-          </div>
+          {/* No expiry to show once the credits run out */}
+          {(gd?.ProximoSaldoVencer || (balanceKwh ?? 0) > 0) && (
+            <div className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-soft)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent)]">
+              <RiCalendarEventLine className="size-4 shrink-0" aria-hidden="true" />
+              {t.utility.partialExpiry.replace(
+                "{date}",
+                gd?.ProximoSaldoVencer
+                  ? formatPortalDate(gd.ProximoSaldoVencer, locale)
+                  : t.utility.nextCycle,
+              )}
+            </div>
+          )}
         </div>
       </Card>
 

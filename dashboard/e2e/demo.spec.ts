@@ -32,6 +32,16 @@ test.describe("Demo mode", () => {
     await expect(svgCharts.first()).toBeVisible({ timeout: 10000 });
   });
 
+  test("does not show the stale-telemetry alert, even when the demo clock is pinned in the past", async ({
+    page,
+  }) => {
+    await page.goto("/demo");
+    await expect(page).toHaveURL("/");
+
+    await expect(page.getByRole("heading", { name: ptBR.overview.homeTitle })).toBeVisible();
+    await expect(page.getByText(ptBR.overview.staleTelemetryAlert)).toHaveCount(0);
+  });
+
   test("navigates through every dashboard tab in demo mode", async ({
     page,
   }) => {

@@ -2,6 +2,12 @@ import { createClient } from "@/lib/supabase/server";
 import type { UtilityDataRow, UnidadeConsumidora } from "@/lib/types";
 import { findGeneratorUcCode } from "@/lib/utility";
 
+/** "DD/MM/YYYY HH:mm:ss" -> "DD/MM/YYYY"; the portal's empty date "01/01/0001" becomes undefined. */
+function coopDateOnly(raw: string | undefined): string | undefined {
+  const date = (raw || "").split(" ")[0];
+  return date && !date.startsWith("01/01/0001") ? date : undefined;
+}
+
 /** "DD/MM/YYYY HH:mm:ss" -> ["DD", "MM", "YYYY"] */
 function splitCoopDate(raw: string | undefined): string[] {
   return (raw || "").split(" ")[0].split("/");
@@ -66,12 +72,12 @@ export function normalizeUnidadeConsumidora(raw: UnidadeConsumidora): UnidadeCon
     uc.geracao_distribuida = {
       ...gd,
       ValorProximoSaldoVencer: gd?.ValorProximoSaldoVencer ?? fallbackBalance,
-      ProximoSaldoVencer: gd?.ProximoSaldoVencer ? gd.ProximoSaldoVencer.split(" ")[0] : undefined,
+      ProximoSaldoVencer: coopDateOnly(gd?.ProximoSaldoVencer),
       PotenciaInstalada: gd?.PotenciaInstalada || undefined,
       PercentualFatUcGeradora: gd?.PercentualFatUcGeradora || undefined,
     };
-  } else if (gd.ProximoSaldoVencer) {
-    gd.ProximoSaldoVencer = gd.ProximoSaldoVencer.split(" ")[0];
+  } else {
+    gd.ProximoSaldoVencer = coopDateOnly(gd.ProximoSaldoVencer);
   }
 
   // Normalizes resumo_ultima_fatura if portal endpoint returned empty
