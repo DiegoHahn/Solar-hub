@@ -28,7 +28,7 @@ export default async function CombinadaPage() {
   const monthSolarKwh = currentMonthGenerationKwh(generationByDay, toBrasiliaIsoDate(new Date()));
 
   return (
-    <main className="mx-auto max-w-3xl space-y-5 px-4 py-6 md:py-10">
+    <main className="mx-auto w-full max-w-3xl space-y-5 px-4 py-6 md:py-10">
       {/* Page Header */}
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>

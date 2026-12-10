@@ -46,7 +46,7 @@ export default async function PlacasPage() {
     validPF.length > 0 ? (validPF.reduce((a, b) => a + b, 0) / validPF.length).toFixed(3) : null;
 
   return (
-    <main className="mx-auto max-w-3xl space-y-5 px-4 py-6 md:py-10">
+    <main className="mx-auto w-full max-w-3xl space-y-5 px-4 py-6 md:py-10">
       {/* Header */}
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
